@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymPulse SaaS | Zero-Friction CRM for Indian Gyms & Fitness Studios</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .tap-card {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .tap-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+    <!-- Global Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-96 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- PART A: SAAS MARKETING LANDING PAGE (VISIBLE BY DEFAULT)              -->
+    <!-- ===================================================================== -->
+    <div id="saas-landing-page">
+
+        <!-- Sticky SaaS Top Navbar -->
+        <header class="bg-slate-950/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+                <a href="#" class="flex items-center gap-2.5">
+                    <div class="bg-emerald-500 p-2 rounded-xl text-slate-950 shadow-sm">
+                        <i data-lucide="dumbbell" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight">GymPulse <span class="text-emerald-400">SaaS</span></span>
+                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-emerald-300 px-2 py-0.5 rounded-full ml-2">Built for India</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                    <a href="#features" class="hover:text-white transition">Features</a>
+                    <a href="#live-demo-section" class="hover:text-emerald-400 transition flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Interactive Demo
+                    </a>
+                    <a href="#market-comparison" class="hover:text-white transition">Market Comparison</a>
+                    <a href="#pricing" class="hover:text-white transition">Pricing (₹)</a>
+                    <a href="#enquiry-section" class="hover:text-emerald-400 transition">Enquire Now</a>
+                </nav>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="#enquiry-section" class="hidden sm:inline-flex bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+                        Book Demo
+                    </a>
+                    <button onclick="launchFullDemo('admin', '1234')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5">
+                        <i data-lucide="play-circle" class="w-4 h-4"></i> Try Live CRM
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. HERO SECTION -->
+        <section class="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <span>🇮🇳 India's #1 Zero-Friction Fitness Studio & Gym CRM</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+                        Run Your Gym on Autopilot—From <span class="text-emerald-400">Walk-in Leads</span> to <span class="text-amber-400">Cleaner Attendance</span>.
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Most Indian gym software fails because trainers hate complex timesheets and housekeeping workers can't write formal leave emails. <strong>GymPulse SaaS</strong> combines 1-tap attendance, auto-freeze expiry math, WhatsApp fee reminders, and instant PDF salary slips in one mobile-first platform.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <button onclick="launchFullDemo('admin', '1234')" class="tap-card bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i> Launch Interactive CRM Demo
+                        </button>
+                        <a href="#pricing" class="tap-card bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-2xl flex items-center gap-2">
+                            View Indian Pricing <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800 max-w-lg text-xs sm:text-sm">
+                        <div>
+                            <strong class="text-white text-lg sm:text-xl font-extrabold block">₹999/mo</strong>
+                            <span class="text-slate-400">Starts at (Zero Setup Fee)</span>
+                        </div>
+                        <div>
+                            <strong class="text-emerald-400 text-lg sm:text-xl font-extrabold block">3 Roles</strong>
+                            <span class="text-slate-400">Admin, Trainer & Worker</span>
+                        </div>
+                        <div>
+                            <strong class="text-amber-400 text-lg sm:text-xl font-extrabold block">30 Secs</strong>
+                            <span class="text-slate-400">Member & Lead Onboarding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive Role Launcher Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                            <div>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Live Sandbox Access</span>
+                                <h2 class="text-lg font-extrabold text-white mt-0.5">Test Any Role in 1 Click</h2>
+                            </div>
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-full">No Signup Needed</span>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Click any role below to open the live working CRM pre-loaded with realistic Indian gym data, editable members, attendance calendars, and downloadable PDF pay slips:
+                        </p>
+
+                        <div class="space-y-3">
+                            <button onclick="launchFullDemo('admin', '1234')" class="w-full tap-card bg-white hover:bg-indigo-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold">🛡️</div>
+                                    <div>
+                                        <span class="font-extrabold text-sm block">1. Gym Owner / Admin Portal</span>
+                                        <span class="text-[11px] text-slate-500">Revenue, Freeze Plans, Leads, Payroll & Approvals</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-lg">Open →</span>
+                            </button>
+
+                            <button onclick="launchFullDemo('pooja', '1111')" class="w-full tap-card bg-white hover:bg-purple-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-extrabold">💪</div>
+                                    <div>
+                                        <span class="font-extrabold text-sm block">2. Fitness Trainer Portal</span>
+                                        <span class="text-[11px] text-slate-500">Today's Attendance Prompt, Assigned Clients & Pay Slip</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">Open →</span>
+                            </button>
+
+                            <button onclick="launchFullDemo('raju', '2222')" class="w-full tap-card bg-white hover:bg-emerald-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold">🧹</div>
+                                    <div>
+                                        <span class="font-extrabold text-sm block">3. Sweeper / Support Worker Portal</span>
+                                        <span class="text-[11px] text-slate-500">Zero-Typing Present/Absent Buttons & Picture Leave</span>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Open →</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CORE FEATURES BUILT FOR INDIAN FITNESS STUDIOS -->
+        <section id="features" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Complete Studio Operating System</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Everything Needed to Run a Profitable Fitness Studio</h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Designed using Inverse UX Principles—eliminating every bottleneck that causes gym owners and staff to abandon traditional ERP tools.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                        <i data-lucide="snowflake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">1-Click Plan Freeze & Auto-Extend</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Members travelling home or recovering from injury? Freeze their plan in 1 tap. When they return, unfreezing automatically extends their expiry date by the exact frozen days.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="hand-metal" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Zero-Typing Staff & Cleaner Kiosk</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Sweepers, cleaners, and floor trainers mark Present/Absent in one tap and request time off using picture icons (Sick, Home Work, Urgent)—no formal emails or complex forms.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Monthly Grid Attendance Calendar</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Admins, trainers, and workers can inspect Sun–Sat monthly attendance grids from the exact date of joining, filter by This Month, Last Month, or any custom date range.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
+                        <i data-lucide="file-down" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Real-Time Payroll & PDF Pay Slips</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Automatically calculates payable salary from monthly attendance logs (with configurable paid leaves, incentives, and advances) and generates downloadable PDF salary slips.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Walk-in Leads & WhatsApp Follow-ups</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Capture walk-in enquiries in 10 seconds, tag Hot/Warm/Free Trial leads, send instant WhatsApp follow-ups, and convert leads into active members with one click.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                        <i data-lucide="archive" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Resigned Staff & Old Member Vault</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Offboard resigned trainers cleanly—revoking login access immediately while preserving historical attendance and final settlement slips. Archive expired members without losing audit data.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EMBEDDED LIVE INTERACTIVE CRM DEMO PREVIEW SECTION -->
+        <section id="live-demo-section" class="py-14 px-4 sm:px-6 bg-slate-900 text-white">
+            <div class="max-w-7xl mx-auto space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Interactive Live Sandbox</span>
+                        <h2 class="text-2xl sm:text-4xl font-black mt-1">Experience the CRM Live Right Now</h2>
+                        <p class="text-sm text-slate-300 mt-1 max-w-2xl">
+                            Switch roles below or launch the full-screen workspace to add members, freeze plans, mark worker attendance, and download PDF salary slips.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="launchFullDemo('admin', '1234')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">Admin View (admin / 1234)</button>
+                        <button onclick="launchFullDemo('pooja', '1111')" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">Trainer View (pooja / 1111)</button>
+                        <button onclick="launchFullDemo('raju', '2222')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">Worker View (raju / 2222)</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Quick-Try Sandbox Preview Box -->
+                <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-bold text-slate-500 ml-2">app.gympulse.in/live-sandbox</span>
+                        </div>
+                        <button onclick="launchFullDemo('admin', '1234')" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Open Full-Screen Interactive CRM
+                        </button>
+                    </div>
+
+                    <!-- Mini Interactive Preview Controls -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <span class="text-[11px] font-extrabold uppercase text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full">Admin Module</span>
+                            <h3 class="font-extrabold text-base text-slate-900">Members, Dues & Plan Freeze</h3>
+                            <p class="text-xs text-slate-600">Test adding a new gym member, collecting pending ₹1,500 dues, or freezing a plan with auto-expiry calculation.</p>
+                            <button onclick="launchFullDemo('admin', '1234', 'members')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 rounded-xl">
+                                Launch Members & Freeze Module →
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <span class="text-[11px] font-extrabold uppercase text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Staff & Cleaner Module</span>
+                            <h3 class="font-extrabold text-base text-slate-900">1-Tap Attendance & Monthly Grid</h3>
+                            <p class="text-xs text-slate-600">Log in as Raju (Sweeper) or Pooja (Trainer) to see the unmarked attendance prompt and Sun–Sat monthly calendar.</p>
+                            <button onclick="launchFullDemo('raju', '2222')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-xl">
+                                Launch Worker Kiosk & Calendar →
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+                            <span class="text-[11px] font-extrabold uppercase text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Payroll & Compliance</span>
+                            <h3 class="font-extrabold text-base text-slate-900">Auto-Salary & PDF Pay Slips</h3>
+                            <p class="text-xs text-slate-600">Inspect real-time pro-rata salary calculation based on present/absent days and generate a printable PDF salary slip.</p>
+                            <button onclick="launchFullDemo('admin', '1234', 'payroll')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
+                                Launch Salary & PDF Slip Engine →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INDIAN FITNESS CRM MARKET COMPARISON -->
+        <section id="market-comparison" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-10">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Indian Market Benchmark</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">How Indian Gym CRMs Price & Compare</h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Traditional enterprise gym software in India charges heavy upfront setup fees (₹10,000–₹25,000) and annual lock-ins, while lightweight apps lack staff payroll and cleaner-friendly attendance. Here is the transparent comparison:
+                </p>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-sm">
+                <table class="w-full text-left border-collapse min-w-[760px]">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                            <th class="p-4 sm:p-5 font-extrabold">Capability / Pricing Factor</th>
+                            <th class="p-4 sm:p-5 font-black text-emerald-700 bg-emerald-50/70 border-x border-emerald-200">GymPulse SaaS (Ours)</th>
+                            <th class="p-4 sm:p-5 font-bold">Enterprise Indian Players<br><span class="text-[10px] font-normal normal-case text-slate-400">(e.g., FitnessForce, MioSalon)</span></th>
+                            <th class="p-4 sm:p-5 font-bold">Basic Mobile Gym Apps<br><span class="text-[10px] font-normal normal-case text-slate-400">(e.g., OkFit, GymOwl, Registers)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                        <tr>
+                            <td class="p-4 sm:p-5 font-bold text-slate-900">Monthly SaaS Subscription</td>
+                            <td class="p-4 sm:p-5 font-extrabold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">₹999 – ₹1,999 / month</td>
+                            <td class="p-4 sm:p-5 text-slate-600">₹2,500 – ₹5,500 / month (Billed Annually)</td>
+                            <td class="p-4 sm:p-5 text-slate-600">₹799 – ₹1,499 / month</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-bold text-slate-900">Upfront Setup & Training Fee</td>
+                            <td class="p-4 sm:p-5 font-extrabold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">₹0 (Zero Setup Fee)</td>
+                            <td class="p-4 sm:p-5 text-rose-600 font-semibold">₹10,000 – ₹25,000 one-time</td>
+                            <td class="p-4 sm:p-5 text-slate-600">₹0 – ₹3,000</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-bold text-slate-900">Sweeper / Cleaner Zero-Typing Portal</td>
+                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Built-in Picture Leave & 1-Tap Duty</td>
+                            <td class="p-4 sm:p-5 text-slate-500">✕ Complex biometric/ERP forms</td>
+                            <td class="p-4 sm:p-5 text-slate-500">✕ Owner-only login</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-bold text-slate-900">Auto-Salary Calculation + PDF Slip</td>
+                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Live Attendance-Linked Payroll + PDF</td>
+                            <td class="p-4 sm:p-5 text-slate-600">Paid HR Add-on Extra</td>
+                            <td class="p-4 sm:p-5 text-slate-500">✕ Manual Excel calculation</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-bold text-slate-900">1-Click Membership Freeze + Auto-Extend</td>
+                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Automatic Day-Counter Math</td>
+                            <td class="p-4 sm:p-5 text-slate-600">✓ Available (Multi-step approval)</td>
+                            <td class="p-4 sm:p-5 text-slate-500">Manual date editing</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 sm:p-5 font-bold text-slate-900">Resigned Staff & Old Member Archiving</td>
+                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Instant Login Revoke + Audit Vault</td>
+                            <td class="p-4 sm:p-5 text-slate-600">✓ Available</td>
+                            <td class="p-4 sm:p-5 text-slate-500">Deletes historical records</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. TRANSPARENT INDIAN SAAS PRICING SECTION -->
+        <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 bg-slate-100 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center max-w-2xl mx-auto space-y-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Simple, Predictable Pricing</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Plans Built for Every Stage of Your Fitness Business</h2>
+                    <p class="text-sm text-slate-600">No hidden biometric hardware lock-ins. Start with a 14-day free trial and upgrade anytime.</p>
+
+                    <!-- Monthly / Annual Billing Toggle -->
+                    <div class="inline-flex items-center bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
+                        <button type="button" id="bill-monthly-btn" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">Monthly Billing</button>
+                        <button type="button" id="bill-annual-btn" onclick="setBillingCycle('annual')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">Annual (Save 20%)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                    <!-- Tier 1: Starter Studio -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Starter Studio</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">Boutique Yoga, CrossFit & Small Gyms</h3>
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-starter" class="text-4xl font-black text-slate-900">₹999</span>
+                                <span class="text-xs font-semibold text-slate-500">/ month + GST</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Ideal for single-trainer studios up to 150 active members.</p>
+                            <ul class="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-slate-700 font-medium">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Up to 150 Active Members</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Walk-in Lead Capture & WhatsApp Alerts</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> 1-Click Membership Freeze & Auto-Extend</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Pending Fee Balance Tracker</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Old Customer Archive Vault</li>
+                            </ul>
+                        </div>
+                        <button onclick="openTrialSignup('Starter Studio')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl text-sm transition">
+                            Start 14-Day Free Trial
+                        </button>
+                    </div>
+
+                    <!-- Tier 2: Growth Gym (Most Popular) -->
+                    <div class="bg-slate-900 text-white rounded-3xl border-2 border-emerald-500 p-7 shadow-xl flex flex-col justify-between space-y-6 relative">
+                        <span class="absolute -top-3.5 right-6 bg-emerald-500 text-slate-950 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">Most Popular in India</span>
+                        <div class="space-y-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Growth Gym</span>
+                            <h3 class="text-xl font-extrabold text-white">Full-Service Commercial Gyms</h3>
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-growth" class="text-4xl font-black text-white">₹1,999</span>
+                                <span class="text-xs font-semibold text-slate-400">/ month + GST</span>
+                            </div>
+                            <p class="text-xs text-slate-300">Complete role-based operations for owners, trainers & support staff.</p>
+                            <ul class="space-y-2.5 pt-4 border-t border-slate-800 text-xs text-slate-200 font-medium">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> <strong>Unlimited</strong> Active & Archived Members</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Separate Admin, Trainer & Cleaner Logins</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Zero-Typing Picture Leave & 1-Tap Attendance</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Monthly Sun–Sat Calendar (From Joining Date)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Real-Time Payroll + Downloadable PDF Pay Slips</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Resigned Staff Offboarding & Audit History</li>
+                            </ul>
+                        </div>
+                        <button onclick="openTrialSignup('Growth Gym')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg transition">
+                            Start Free Trial (Growth Plan)
+                        </button>
+                    </div>
+
+                    <!-- Tier 3: Multi-Branch Pro -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Multi-Branch Pro</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">Fitness Chains & Franchises</h3>
+                            <div class="flex items-baseline gap-1">
+                                <span id="price-pro" class="text-4xl font-black text-slate-900">₹3,999</span>
+                                <span class="text-xs font-semibold text-slate-500">/ month + GST</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Centralized control across 2 to 10+ gym branches.</p>
+                            <ul class="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-slate-700 font-medium">
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Everything in Growth Gym</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Multi-Branch Revenue & Staff Rollup</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Custom Domain & White-Label Gym Branding</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> GST Tax Invoice & Tally Export</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Dedicated WhatsApp Account Manager</li>
+                            </ul>
+                        </div>
+                        <button onclick="openTrialSignup('Multi-Branch Pro')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl text-sm transition">
+                            Book Franchise Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. INTERESTED LEADS ENQUIRY FORM (MONGODB ATLAS INTEGRATED) -->
+        <section id="enquiry-section" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left Pitch & Benefits -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Get Started Today</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
+                        Request a Free Setup or Custom Quote for Your Gym
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Tell us about your fitness studio, current member count, and branches. Our onboarding team will set up your custom CRM workspace and migrate your existing Excel/register member data for free.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="database" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">Free Excel / Register Data Import</h4>
+                                <p class="text-xs text-slate-500">Send us your existing member sheet and we upload everything before your first login.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">15-Minute Trainer & Cleaner Onboarding</h4>
+                                <p class="text-xs text-slate-500">We configure logins and PINs for every trainer and housekeeping staff member.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-900">14-Day Risk-Free Trial</h4>
+                                <p class="text-xs text-slate-500">No credit card or upfront setup fee required.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Enquiry Form Card -->
+                <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <form id="saas-enquiry-form" onsubmit="submitSaasEnquiry(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
+                                <input type="text" id="enq-name" required placeholder="e.g., Akshay Jai" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp Number *</label>
+                                <input type="tel" id="enq-phone" required placeholder="e.g., 9880011223" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Gym / Fitness Studio Name *</label>
+                                <input type="text" id="enq-gym" required placeholder="e.g., Apex Fitness Studio" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                                <input type="email" id="enq-email" placeholder="owner@yourgym.in" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
+                                <input type="text" id="enq-city" required placeholder="Bengaluru" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Active Members</label>
+                                <select id="enq-members" class="w-full px-3.5 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="Under 100">Under 100 Members</option>
+                                    <option value="100 - 300" selected>100 – 300 Members</option>
+                                    <option value="300 - 700">300 – 700 Members</option>
+                                    <option value="700+ / Multi-Branch">700+ / Multi-Branch</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Interested Plan</label>
+                                <select id="enq-plan" class="w-full px-3.5 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <option value="Starter Studio (₹999/mo)">Starter (₹999/mo)</option>
+                                    <option value="Growth Gym (₹1,999/mo)" selected>Growth (₹1,999/mo)</option>
+                                    <option value="Multi-Branch Pro (₹3,999/mo)">Multi-Branch (₹3,999/mo)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Your Requirements / Message</label>
+                            <textarea id="enq-message" rows="3" placeholder="Tell us about your trainers, cleaners, branches, or any custom feature you need..." class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+
+                        <button type="submit" id="enq-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i data-lucide="send" class="w-4 h-4"></i> Submit Enquiry & Request Callback
+                        </button>
+
+                        <!-- Confirmation Banner shown after submission -->
+                        <div id="enq-success-banner" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-950 p-4 rounded-2xl text-xs space-y-1">
+                            <p class="font-extrabold text-sm text-emerald-800">✓ Enquiry Received & Saved!</p>
+                            <p id="enq-success-details" class="text-emerald-900"></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-950 text-slate-400 py-10 px-4 sm:px-6 border-t border-slate-900 text-xs">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2 text-white font-extrabold">
+                    <span class="bg-emerald-500 text-slate-950 p-1.5 rounded-lg"><i data-lucide="dumbbell" class="w-4 h-4"></i></span>
+                    <span>GymPulse SaaS India</span>
+                </div>
+                <p>© 2026 GymPulse SaaS. Built for Indian Fitness Studios, CrossFit Boxes, Yoga Centers & Commercial Gyms.</p>
+                <button onclick="launchFullDemo('admin', '1234')" class="text-emerald-400 font-bold hover:underline">Open Live CRM Sandbox →</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PART B: FULL INTERACTIVE CRM APPLICATION (LAUNCHABLE FROM LANDING)    -->
+    <!-- ===================================================================== -->
+    <div id="crm-demo-wrapper" class="hidden">
+
+        <!-- LOGIN SCREEN (ROLE-BASED ACCESS CONTROL) -->
+        <div id="login-screen" class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6">
+                <div class="flex items-center justify-between">
+                    <button onclick="returnToLandingPage()" class="text-xs font-bold text-slate-500 hover:text-slate-900 flex items-center gap-1">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to SaaS Website
+                    </button>
+                    <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Live CRM Sandbox</span>
+                </div>
+
+                <div class="text-center space-y-2">
+                    <div class="bg-emerald-500 w-12 h-12 rounded-2xl text-slate-950 flex items-center justify-center mx-auto shadow-md">
+                        <i data-lucide="dumbbell" class="w-7 h-7"></i>
+                    </div>
+                    <h1 class="font-extrabold text-2xl text-slate-900 tracking-tight">GymPulse <span class="text-emerald-600">CRM</span></h1>
+                    <p class="text-xs text-slate-500">Sign in with any role below to test the live CRM</p>
+                </div>
+
+                <form onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">User ID / Username</label>
+                        <input type="text" id="login-username" required placeholder="Enter username" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">PIN / Password</label>
+                        <input type="password" id="login-password" required placeholder="••••" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Dashboard
+                    </button>
+                </form>
+
+                <!-- Demo Credentials Quick-Fill Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 text-center">1-Click Demo Logins</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        <button type="button" onclick="launchFullDemo('admin', '1234')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-indigo-50 border border-slate-200 rounded-xl text-left transition">
+                            <div>
+                                <span class="text-xs font-extrabold text-indigo-700 block">Admin / Gym Owner</span>
+                                <span class="text-[11px] text-slate-500">Full CRM, Members, Leads, Payroll & Approvals</span>
+                            </div>
+                            <span class="text-[11px] font-mono bg-slate-100 px-2 py-1 rounded-lg text-slate-700">admin / 1234</span>
+                        </button>
+                        <button type="button" onclick="launchFullDemo('pooja', '1111')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-purple-50 border border-slate-200 rounded-xl text-left transition">
+                            <div>
+                                <span class="text-xs font-extrabold text-purple-700 block">Trainer (Pooja Sharma)</span>
+                                <span class="text-[11px] text-slate-500">Unmarked Attendance Prompt, Calendar & Pay Slip</span>
+                            </div>
+                            <span class="text-[11px] font-mono bg-slate-100 px-2 py-1 rounded-lg text-slate-700">pooja / 1111</span>
+                        </button>
+                        <button type="button" onclick="launchFullDemo('raju', '2222')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-emerald-50 border border-slate-200 rounded-xl text-left transition">
+                            <div>
+                                <span class="text-xs font-extrabold text-emerald-700 block">Support Worker (Raju - Cleaner)</span>
+                                <span class="text-[11px] text-slate-500">1-Tap Attendance & Picture Leave Request</span>
+                            </div>
+                            <span class="text-[11px] font-mono bg-slate-100 px-2 py-1 rounded-lg text-slate-700">raju / 2222</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AUTHENTICATED CRM APPLICATION SHELL -->
+        <div id="app-shell" class="hidden">
+
+            <!-- Top Navigation Bar -->
+            <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+                <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <!-- Brand -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-500 p-2 rounded-xl text-slate-950">
+                            <i data-lucide="dumbbell" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-extrabold text-lg tracking-tight leading-none">GymPulse <span class="text-emerald-400">CRM</span></h1>
+                            <p id="header-role-subtitle" class="text-[11px] text-slate-400 mt-0.5">Logged in</p>
+                        </div>
+                    </div>
+
+                    <!-- Role Switcher + Back to Website + Logout -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="returnToLandingPage()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i> SaaS Website & Pricing
+                        </button>
+                        <span id="header-user-badge" class="bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-xl">
+                            Admin
+                        </span>
+                        <button onclick="logout()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Switch Role
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Container -->
+            <main class="max-w-7xl mx-auto px-4 pt-5 pb-28 md:pb-12">
+
+                <!-- 1. ADMIN / OWNER VIEW -->
+                <div id="owner-view" class="hidden space-y-6">
+                    <nav class="flex overflow-x-auto gap-2 pb-1 no-scrollbar border-b border-slate-200">
+                        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab active-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap bg-white text-indigo-600 border-t border-x border-slate-200 shadow-sm">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Daily Pulse
+                        </button>
+                        <button onclick="switchTab('members')" data-tab="members" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="users" class="w-4 h-4"></i> Members & Freeze
+                        </button>
+                        <button onclick="switchTab('leads')" data-tab="leads" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="flame" class="w-4 h-4"></i> Walk-in Leads
+                        </button>
+                        <button onclick="switchTab('staff')" data-tab="staff" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="clipboard-check" class="w-4 h-4"></i> Trainers & Workers
+                        </button>
+                        <button onclick="switchTab('payroll')" data-tab="payroll" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
+                            <i data-lucide="indian-rupee" class="w-4 h-4"></i> Salary & Payroll
+                        </button>
+                    </nav>
+
+                    <!-- TAB 1: DAILY PULSE DASHBOARD -->
+                    <section id="tab-dashboard" class="tab-content space-y-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <button onclick="openModal('modal-add-member')" class="tap-card bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
+                                <div class="bg-white/20 p-2 rounded-xl"><i data-lucide="user-plus" class="w-5 h-5"></i></div>
+                                <span class="font-bold text-sm text-left">+ New Member<br><span class="text-[11px] font-normal text-indigo-200">30-sec registration</span></span>
+                            </button>
+                            <button onclick="openModal('modal-add-lead')" class="tap-card bg-amber-500 hover:bg-amber-600 text-slate-950 p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
+                                <div class="bg-slate-950/10 p-2 rounded-xl"><i data-lucide="phone-incoming" class="w-5 h-5"></i></div>
+                                <span class="font-bold text-sm text-left">+ Walk-in Lead<br><span class="text-[11px] font-normal text-slate-800">Capture enquiry fast</span></span>
+                            </button>
+                            <button onclick="switchTab('staff')" class="tap-card bg-emerald-600 hover:bg-emerald-700 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
+                                <div class="bg-white/20 p-2 rounded-xl"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
+                                <span class="font-bold text-sm text-left">Staff Roster<br><span class="text-[11px] font-normal text-emerald-100">Attendance & Leaves</span></span>
+                            </button>
+                            <button onclick="switchTab('payroll')" class="tap-card bg-slate-800 hover:bg-slate-900 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
+                                <div class="bg-white/10 p-2 rounded-xl"><i data-lucide="file-down" class="w-5 h-5 text-emerald-400"></i></div>
+                                <span class="font-bold text-sm text-left">Salary & PDF<br><span class="text-[11px] font-normal text-slate-300">Auto-calculated slips</span></span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-cards"></div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Expiring Soon & Dues
+                                    </h3>
+                                    <button onclick="switchTab('members')" class="text-xs font-semibold text-indigo-600 hover:underline">View All</button>
+                                </div>
+                                <div id="dashboard-renewals" class="space-y-3"></div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Today's Staff & Leave Alerts
+                                    </h3>
+                                    <button onclick="switchTab('staff')" class="text-xs font-semibold text-indigo-600 hover:underline">Manage Staff</button>
+                                </div>
+                                <div id="dashboard-staff-alerts" class="space-y-3"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- TAB 2: MEMBERS & FREEZE MANAGEMENT -->
+                    <section id="tab-members" class="tab-content hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Members, Freeze & Old Archives</h2>
+                                <p class="text-xs text-slate-500">Freeze plans during travel, collect pending balances, or archive old/inactive customers safely.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <input type="text" id="member-search" onkeyup="renderMembers()" placeholder="Search name or phone..." class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-48">
+                                <select id="member-filter" onchange="renderMembers()" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="ALL">Current (Active & Frozen)</option>
+                                    <option value="Active">Active Only</option>
+                                    <option value="Frozen">Frozen (Paused)</option>
+                                    <option value="Expiring">Expiring / Due</option>
+                                    <option value="Archived">Old / Archived Customers</option>
+                                </select>
+                                <button onclick="openModal('modal-add-member')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 shadow-sm">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Add Member
+                                </button>
+                            </div>
+                        </div>
+                        <div id="members-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </section>
+
+                    <!-- TAB 3: WALK-IN LEADS -->
+                    <section id="tab-leads" class="tab-content hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Walk-in & Phone Leads</h2>
+                                <p class="text-xs text-slate-500">1-Tap WhatsApp follow-up or instant conversion to paid member.</p>
+                            </div>
+                            <button onclick="openModal('modal-add-lead')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="plus" class="w-4 h-4"></i> New Walk-in Lead
+                            </button>
+                        </div>
+                        <div id="leads-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                    </section>
+
+                    <!-- TAB 4: TRAINERS & SUPPORT WORKERS -->
+                    <section id="tab-staff" class="tab-content hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Trainers, Workers & Resigned Roster</h2>
+                                <p class="text-xs text-slate-500">Mark attendance, inspect monthly attendance calendars, or offboard resigned staff.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <select id="staff-status-filter" onchange="renderStaff()" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                                    <option value="Active">Active Staff</option>
+                                    <option value="Resigned">Resigned / Former Staff</option>
+                                    <option value="ALL">All Staff</option>
+                                </select>
+                                <button onclick="openModal('modal-add-staff')" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5">
+                                    <i data-lucide="user-plus" class="w-4 h-4"></i> Add Staff
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="leave-approvals-box" class="bg-amber-50 border border-amber-200 rounded-2xl p-4 hidden">
+                            <h3 class="font-bold text-amber-900 text-sm mb-3 flex items-center gap-2">
+                                <i data-lucide="bell-ring" class="w-4 h-4 text-amber-600"></i> Pending Leave Requests
+                            </h3>
+                            <div id="pending-leaves-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                        </div>
+
+                        <div id="staff-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </section>
+
+                    <!-- TAB 5: SALARY & PAYROLL -->
+                    <section id="tab-payroll" class="tab-content hidden space-y-5">
+                        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Real-Time Salary Calculator & Pay Slips</h2>
+                                <p class="text-xs text-slate-500">Auto-calculates payable salary from attendance logs (with 2 paid leaves/month). Download printable PDF slips.</p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
+                                <span class="text-xs font-bold text-emerald-900">Formula: (Base ÷ 30) × Payable Days</span>
+                            </div>
+                        </div>
+                        <div id="payroll-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </section>
+                </div>
+
+                <!-- 2. TRAINER DASHBOARD VIEW -->
+                <div id="trainer-view" class="hidden space-y-6 max-w-4xl mx-auto"></div>
+
+                <!-- 3. WORKER / CLEANER DASHBOARD VIEW -->
+                <div id="worker-view" class="hidden space-y-6 max-w-xl mx-auto"></div>
+
+            </main>
+
+            <!-- Mobile Bottom Navigation Bar (Owner View Only) -->
+            <div id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 grid grid-cols-5 py-1.5 px-1 shadow-lg">
+                <button onclick="switchTab('dashboard')" data-mob-tab="dashboard" class="mob-tab flex flex-col items-center justify-center py-1 text-indigo-600 font-bold text-[10px]">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i> Pulse
+                </button>
+                <button onclick="switchTab('members')" data-mob-tab="members" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
+                    <i data-lucide="users" class="w-4 h-4 mb-0.5"></i> Members
+                </button>
+                <button onclick="switchTab('leads')" data-mob-tab="leads" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
+                    <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i> Leads
+                </button>
+                <button onclick="switchTab('staff')" data-mob-tab="staff" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
+                    <i data-lucide="clipboard-check" class="w-4 h-4 mb-0.5"></i> Staff
+                </button>
+                <button onclick="switchTab('payroll')" data-mob-tab="payroll" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
+                    <i data-lucide="indian-rupee" class="w-4 h-4 mb-0.5"></i> Salary
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS (SAAS TRIAL SIGNUP + ALL CRM OPERATIONS)                       -->
+    <!-- ===================================================================== -->
+    <div id="modal-backdrop" onclick="closeAllModals()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[60] hidden flex items-center justify-center p-4">
+
+        <!-- 0. SaaS 14-Day Free Trial Signup Modal -->
+        <div id="modal-trial-signup" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">14-Day Free Trial</span>
+                    <h3 id="trial-plan-title" class="font-extrabold text-lg text-slate-900 mt-1">Start Your GymPulse SaaS Workspace</h3>
+                </div>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitTrialSignup(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Gym / Fitness Studio Name *</label>
+                    <input type="text" id="trial-gym-name" required placeholder="e.g., IronPulse Fitness Bengaluru" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Owner Name *</label>
+                        <input type="text" required placeholder="Vikram Rao" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp *</label>
+                        <input type="tel" required placeholder="9880011223" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">City</label>
+                    <input type="text" required placeholder="Bengaluru / Mumbai / Delhi" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md transition">
+                    Create Instant Workspace & Launch CRM →
+                </button>
+            </form>
+        </div>
+
+        <!-- 1. Add / Edit Member Modal -->
+        <div id="modal-add-member" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 id="member-modal-title" class="font-extrabold text-lg text-slate-900">Register New Member</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form id="form-member" onsubmit="saveMember(event)" class="space-y-3.5">
+                <input type="hidden" id="mem-id">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+                    <input type="text" id="mem-name" required placeholder="e.g., Rahul Sharma" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile (WhatsApp) *</label>
+                        <input type="tel" id="mem-phone" required placeholder="9876543210" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Trainer</label>
+                        <select id="mem-trainer" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="Vikram (Head Coach)">Vikram (Head Coach)</option>
+                            <option value="Pooja (Fitness)">Pooja (Fitness)</option>
+                            <option value="General Floor">General Floor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Membership Plan</label>
+                        <select id="mem-plan" onchange="autoFillFee()" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="1 Month" data-fee="1500" data-days="30">1 Month (₹1,500)</option>
+                            <option value="3 Months" data-fee="4000" data-days="90" selected>3 Months (₹4,000)</option>
+                            <option value="6 Months" data-fee="7000" data-days="180">6 Months (₹7,000)</option>
+                            <option value="1 Year" data-fee="12000" data-days="365">1 Year (₹12,000)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Expiry Date *</label>
+                        <input type="date" id="mem-expiry" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Total Fee (₹)</label>
+                        <input type="number" id="mem-total-fee" value="4000" required class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-1">Amount Paid (₹)</label>
+                        <input type="number" id="mem-paid-fee" value="4000" required class="w-full px-3 py-2 border border-emerald-300 rounded-xl text-sm bg-white">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                    Save Member Record
+                </button>
+            </form>
+        </div>
+
+        <!-- 2. Freeze Membership Modal -->
+        <div id="modal-freeze" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-lg text-sky-900 flex items-center gap-2">
+                    <i data-lucide="snowflake" class="w-5 h-5 text-sky-500"></i> Freeze Membership
+                </h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-sm text-slate-600">
+                Pausing membership for <strong id="freeze-member-name" class="text-slate-900">Member</strong>. When unfrozen later, their expiry date automatically extends by the frozen days!
+            </p>
+            <input type="hidden" id="freeze-member-id">
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Reason for Pause</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="selectFreezeReason(this, 'Out of Station / Travel')" class="freeze-reason-btn border-2 border-sky-500 bg-sky-50 text-sky-900 font-semibold text-xs py-2.5 px-3 rounded-xl">✈️ Travel / Village</button>
+                    <button type="button" onclick="selectFreezeReason(this, 'Medical / Injury')" class="freeze-reason-btn border border-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl">🏥 Medical / Injury</button>
+                    <button type="button" onclick="selectFreezeReason(this, 'Exams / Work')" class="freeze-reason-btn border border-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl">📚 Exams / Work</button>
+                    <button type="button" onclick="selectFreezeReason(this, 'Personal')" class="freeze-reason-btn border border-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl">🙏 Personal</button>
+                </div>
+            </div>
+            <button onclick="confirmFreezeMember()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl shadow-md">
+                Confirm Freeze Now
+            </button>
+        </div>
+
+        <!-- 3. Add Walk-in Lead Modal -->
+        <div id="modal-add-lead" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-lg text-slate-900">Quick Walk-in Lead (10 Sec)</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveLead(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Visitor Name *</label>
+                    <input type="text" id="lead-name" required placeholder="e.g., Sneha Patil" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+                    <input type="tel" id="lead-phone" required placeholder="9822011223" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Fitness Goal</label>
+                        <select id="lead-goal" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="Weight Loss">Weight Loss</option>
+                            <option value="Muscle Gain">Muscle Gain</option>
+                            <option value="General Fitness">General Fitness</option>
+                            <option value="Personal Training">Personal Training</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Interest Level</label>
+                        <select id="lead-temp" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="Hot">🔥 Hot (Joining Soon)</option>
+                            <option value="Warm">🌤️ Warm (Comparing)</option>
+                            <option value="Trial">👟 Booked Free Trial</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 rounded-xl shadow-md">
+                    Save Walk-in Lead
+                </button>
+            </form>
+        </div>
+
+        <!-- 4. Add Staff Modal -->
+        <div id="modal-add-staff" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-lg text-slate-900">Add Trainer or Support Worker</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveStaff(event)" class="space-y-3.5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Staff Name *</label>
+                        <input type="text" id="staff-name" required placeholder="e.g., Ramesh Kumar" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Joining Date *</label>
+                        <input type="date" id="staff-joining" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Category</label>
+                        <select id="staff-category" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="Trainer">💪 Gym Trainer</option>
+                            <option value="Worker">🧹 Sweeper / Cleaner / Helper</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Monthly Base Salary (₹) *</label>
+                        <input type="number" id="staff-salary" required value="15000" min="1000" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Shift Timing</label>
+                    <select id="staff-shift" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                        <option value="Morning (6 AM - 2 PM)">Morning (6 AM - 2 PM)</option>
+                        <option value="Evening (2 PM - 10 PM)">Evening (2 PM - 10 PM)</option>
+                        <option value="Full Day">Full Day</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Login Username *</label>
+                        <input type="text" id="staff-username" required placeholder="e.g., ramesh" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Login PIN *</label>
+                        <input type="text" id="staff-pin" required placeholder="e.g., 3333" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-md">
+                    Add to Roster & Create Login
+                </button>
+            </form>
+        </div>
+
+        <!-- 5. Visual Zero-Typing Leave Request Modal -->
+        <div id="modal-leave-kiosk" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Request Time Off</h3>
+                    <p class="text-xs text-slate-500">For: <strong id="kiosk-leave-staff-name" class="text-emerald-700">Staff</strong></p>
+                </div>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <input type="hidden" id="kiosk-leave-staff-id">
+
+            <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">1. Select Reason</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="selectLeaveReason(this, '🤒 Sick / Unwell')" class="leave-reason-btn border-2 border-emerald-600 bg-emerald-50 p-3 rounded-2xl text-center">
+                        <div class="text-2xl mb-1">🤒</div>
+                        <div class="text-xs font-bold text-slate-900">Sick<br><span class="text-[11px] font-normal text-slate-500">Unwell</span></div>
+                    </button>
+                    <button type="button" onclick="selectLeaveReason(this, '🏠 Home Work')" class="leave-reason-btn border border-slate-200 p-3 rounded-2xl text-center">
+                        <div class="text-2xl mb-1">🏠</div>
+                        <div class="text-xs font-bold text-slate-900">Home<br><span class="text-[11px] font-normal text-slate-500">Family Work</span></div>
+                    </button>
+                    <button type="button" onclick="selectLeaveReason(this, '🙏 Urgent Personal')" class="leave-reason-btn border border-slate-200 p-3 rounded-2xl text-center">
+                        <div class="text-2xl mb-1">🙏</div>
+                        <div class="text-xs font-bold text-slate-900">Urgent<br><span class="text-[11px] font-normal text-slate-500">Personal</span></div>
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">2. Select Duration</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <button type="button" onclick="selectLeaveDay(this, 'Today')" class="leave-day-btn border-2 border-emerald-600 bg-emerald-50 py-3 px-2 rounded-2xl text-xs font-bold text-slate-900">
+                        Today<br><span class="text-[11px] font-normal text-slate-500">1 Day</span>
+                    </button>
+                    <button type="button" onclick="selectLeaveDay(this, 'Tomorrow')" class="leave-day-btn border border-slate-200 py-3 px-2 rounded-2xl text-xs font-bold text-slate-900">
+                        Tomorrow<br><span class="text-[11px] font-normal text-slate-500">1 Day</span>
+                    </button>
+                    <button type="button" onclick="selectLeaveDay(this, '2 Days')" class="leave-day-btn border border-slate-200 py-3 px-2 rounded-2xl text-xs font-bold text-slate-900">
+                        2 Days<br><span class="text-[11px] font-normal text-slate-500">Extended</span>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="submitKioskLeave()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-base">
+                Send Request to Admin ✓
+            </button>
+        </div>
+
+        <!-- 6. Monthly Attendance Calendar Modal -->
+        <div id="modal-attendance-calendar" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 id="cal-modal-title" class="font-extrabold text-lg text-slate-900">Attendance Calendar</h3>
+                    <p id="cal-modal-subtitle" class="text-xs text-slate-500">Monthly view since date of joining</p>
+                </div>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="cal-modal-body" class="space-y-4"></div>
+        </div>
+
+        <!-- 7. Edit Salary / Bonus Modal -->
+        <div id="modal-edit-salary" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-lg text-slate-900">Configure Staff Salary</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="saveSalaryConfig(event)" class="space-y-3.5">
+                <input type="hidden" id="sal-staff-id">
+                <p class="text-xs text-slate-600">Updating pay structure for <strong id="sal-staff-name" class="text-slate-900">Staff</strong></p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Monthly Base Salary (₹)</label>
+                    <input type="number" id="sal-base" required min="0" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-1">Incentive / Bonus (₹)</label>
+                        <input type="number" id="sal-bonus" required min="0" value="0" class="w-full px-3.5 py-2.5 border border-emerald-300 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-rose-700 mb-1">Advance / Deduction (₹)</label>
+                        <input type="number" id="sal-deduction" required min="0" value="0" class="w-full px-3.5 py-2.5 border border-rose-300 rounded-xl text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md">
+                    Update Salary & Recalculate
+                </button>
+            </form>
+        </div>
+
+        <!-- 8. Printable / Downloadable Salary Slip PDF Modal -->
+        <div id="modal-salary-slip" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="font-extrabold text-lg text-slate-900">Official Salary Slip Preview</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="salary-slip-printable" class="border border-slate-300 rounded-2xl p-5 bg-white text-slate-900 space-y-4"></div>
+            <div class="flex gap-2">
+                <button onclick="downloadSalaryPDF()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download / Save as PDF
+                </button>
+                <button onclick="closeAllModals()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm">
+                    Close
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: SAAS LANDING + FULL ROLE-BASED CRM ENGINE                 -->
+    <!-- ===================================================================== -->
+    <script>
+        function getOffsetDate(daysOffset) {
+            const d = new Date();
+            d.setDate(d.getDate() + daysOffset);
+            return d.toISOString().split('T')[0];
+        }
+
+        function daysBetween(dateStr1, dateStr2) {
+            const d1 = new Date(dateStr1);
+            const d2 = new Date(dateStr2);
+            return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
+        }
+
+        // SaaS Pricing Toggle
+        function setBillingCycle(cycle) {
+            const mBtn = document.getElementById('bill-monthly-btn');
+            const aBtn = document.getElementById('bill-annual-btn');
+            if (cycle === 'annual') {
+                aBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition';
+                mBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+                document.getElementById('price-starter').innerText = '₹799';
+                document.getElementById('price-growth').innerText = '₹1,599';
+                document.getElementById('price-pro').innerText = '₹3,199';
+            } else {
+                mBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition';
+                aBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+                document.getElementById('price-starter').innerText = '₹999';
+                document.getElementById('price-growth').innerText = '₹1,999';
+                document.getElementById('price-pro').innerText = '₹3,999';
+            }
+        }
+
+        function openTrialSignup(planName) {
+            document.getElementById('trial-plan-title').innerText = `Start 14-Day Free Trial — ${planName}`;
+            openModal('modal-trial-signup');
+        }
+
+        function submitTrialSignup(e) {
+            e.preventDefault();
+            const gymName = document.getElementById('trial-gym-name').value.trim();
+            closeAllModals();
+            showToast(`🎉 Workspace created for ${gymName}! Launching your live Admin CRM...`);
+            launchFullDemo('admin', '1234');
+        }
+
+        // =====================================================================
+        // MONGODB ATLAS LEAD ENQUIRY CONNECTOR
+        // Cluster URI: mongodb+srv://akshayjai19001900_db_user:<db_password>@cluster0.crz5bwq.mongodb.net/
+        // Note: Browsers cannot open raw TCP mongodb+srv:// sockets directly for security.
+        // Set MONGODB_CONFIG.apiEndpoint to your serverless API route (e.g. /api/enquiries)
+        // or MongoDB Atlas HTTPS Data API URL to persist directly into cluster0.crz5bwq.mongodb.net.
+        // =====================================================================
+        const MONGODB_CONFIG = {
+            clusterUri: 'mongodb+srv://akshayjai19001900_db_user:Akshay_2001@cluster0.crz5bwq.mongodb.net/',
+            database: 'gympulse_saas',
+            collection: 'interested_leads',
+            // Replace with your deployed Vercel/Netlify serverless endpoint '/api/enquiries'
+            apiEndpoint: '/api/enquiries'
+        };
+
+        async function submitSaasEnquiry(e) {
+            e.preventDefault();
+            const btn = document.getElementById('enq-submit-btn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span>Saving Enquiry...</span>';
+
+            const leadPayload = {
+                name: document.getElementById('enq-name').value.trim(),
+                phone: document.getElementById('enq-phone').value.trim(),
+                gymName: document.getElementById('enq-gym').value.trim(),
+                email: document.getElementById('enq-email').value.trim(),
+                city: document.getElementById('enq-city').value.trim(),
+                memberCount: document.getElementById('enq-members').value,
+                interestedPlan: document.getElementById('enq-plan').value,
+                message: document.getElementById('enq-message').value.trim(),
+                source: 'GymPulse SaaS Landing Page',
+                createdAt: new Date().toISOString()
+            };
+
+            let savedToCloudApi = false;
+
+            try {
+                // Attempt POST to backend API connected to cluster0.crz5bwq.mongodb.net
+                const res = await fetch(MONGODB_CONFIG.apiEndpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(leadPayload)
+                });
+                if (res.ok) {
+                    savedToCloudApi = true;
+                }
+            } catch (err) {
+                // Fallback when running as a static HTML file before backend endpoint is attached
+                savedToCloudApi = false;
+            }
+
+            // Persist in localStorage & inject into live CRM Walk-in Leads so owner can inspect immediately
+            const existingEnquiries = JSON.parse(localStorage.getItem('gympulse_enquiries') || '[]');
+            existingEnquiries.unshift(leadPayload);
+            localStorage.setItem('gympulse_enquiries', JSON.stringify(existingEnquiries));
+
+            state.leads.unshift({
+                id: 'L' + Math.floor(100 + Math.random() * 900),
+                name: `${leadPayload.name} (${leadPayload.gymName})`,
+                phone: leadPayload.phone,
+                goal: `${leadPayload.interestedPlan} • ${leadPayload.city}`,
+                temp: 'Hot',
+                date: 'Website Enquiry (Just now)'
+            });
+
+            btn.disabled = false;
+            btn.innerHTML = originalHtml;
+            e.target.reset();
+
+            const banner = document.getElementById('enq-success-banner');
+            const details = document.getElementById('enq-success-details');
+            banner.classList.remove('hidden');
+            details.innerText = savedToCloudApi
+                ? `Thank you, ${leadPayload.name}! Your enquiry for ${leadPayload.gymName} has been stored in MongoDB Atlas (${MONGODB_CONFIG.database}.${MONGODB_CONFIG.collection}). Our team will call ${leadPayload.phone} shortly.`
+                : `Thank you, ${leadPayload.name}! Your enquiry for ${leadPayload.gymName} is recorded (and added to the Live CRM Leads tab). Connect your /api/enquiries route with your MongoDB password to sync directly to cluster0.crz5bwq.mongodb.net.`;
+
+            showToast(`✓ Enquiry submitted for ${leadPayload.gymName}!`);
+            lucide.createIcons();
+        }
+
+        // Launch Full-Screen Interactive CRM Demo from Landing Page
+        function launchFullDemo(username, password, initialAdminTab = 'dashboard') {
+            document.getElementById('saas-landing-page').classList.add('hidden');
+            document.getElementById('crm-demo-wrapper').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+
+            if (username && password) {
+                document.getElementById('login-username').value = username;
+                document.getElementById('login-password').value = password;
+                authenticateUser(username, password, initialAdminTab);
+            } else {
+                document.getElementById('app-shell').classList.add('hidden');
+                document.getElementById('login-screen').classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function returnToLandingPage() {
+            document.getElementById('crm-demo-wrapper').classList.add('hidden');
+            document.getElementById('saas-landing-page').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            lucide.createIcons();
+        }
+
+        // Current Authenticated User Session
+        let currentUser = null;
+
+        // Initial Realistic Gym Demo State
+        let state = {
+            adminAccount: {
+                id: 'ADMIN01',
+                username: 'admin',
+                password: '1234',
+                name: 'Gym Owner (Admin)',
+                role: 'admin'
+            },
+            members: [
+                {
+                    id: 'M101',
+                    name: 'Aarav Deshmukh',
+                    phone: '9823014510',
+                    plan: '3 Months',
+                    expiry: getOffsetDate(45),
+                    totalFee: 4000,
+                    paidFee: 4000,
+                    status: 'Active',
+                    trainer: 'Vikram (Head Coach)',
+                    frozenDate: null,
+                    freezeReason: ''
+                },
+                {
+                    id: 'M102',
+                    name: 'Priya Nair',
+                    phone: '9845099812',
+                    plan: '6 Months',
+                    expiry: getOffsetDate(4),
+                    totalFee: 7000,
+                    paidFee: 5500,
+                    status: 'Active',
+                    trainer: 'Pooja (Fitness)',
+                    frozenDate: null,
+                    freezeReason: ''
+                },
+                {
+                    id: 'M103',
+                    name: 'Rohan Kulkarni',
+                    phone: '9765432109',
+                    plan: '1 Year',
+                    expiry: getOffsetDate(190),
+                    totalFee: 12000,
+                    paidFee: 12000,
+                    status: 'Frozen',
+                    trainer: 'Vikram (Head Coach)',
+                    frozenDate: getOffsetDate(-6),
+                    freezeReason: 'Out of Station / Travel'
+                },
+                {
+                    id: 'M104',
+                    name: 'Kavita Yadav',
+                    phone: '9811122334',
+                    plan: '1 Month',
+                    expiry: getOffsetDate(18),
+                    totalFee: 1500,
+                    paidFee: 1000,
+                    status: 'Active',
+                    trainer: 'General Floor',
+                    frozenDate: null,
+                    freezeReason: ''
+                },
+                {
+                    id: 'M105',
+                    name: 'Suresh Menon',
+                    phone: '9820055441',
+                    plan: '3 Months',
+                    expiry: getOffsetDate(-35),
+                    totalFee: 4000,
+                    paidFee: 4000,
+                    status: 'Archived',
+                    trainer: 'Vikram (Head Coach)',
+                    frozenDate: null,
+                    freezeReason: 'Moved city after plan expiry'
+                }
+            ],
+            leads: [
+                { id: 'L201', name: 'Siddharth Verma', phone: '9890112233', goal: 'Weight Loss', temp: 'Hot', date: 'Today, 10:30 AM' },
+                { id: 'L202', name: 'Ananya Joshi', phone: '9822334455', goal: 'Personal Training', temp: 'Trial', date: 'Yesterday' },
+                { id: 'L203', name: 'Manoj Tiwari', phone: '9922887766', goal: 'Muscle Gain', temp: 'Warm', date: '2 days ago' }
+            ],
+            staff: [
+                {
+                    id: 'S01',
+                    username: 'vikram',
+                    password: '1111',
+                    name: 'Vikram Rathore',
+                    trainerTag: 'Vikram (Head Coach)',
+                    roleTitle: 'Head Floor Trainer',
+                    category: 'Trainer',
+                    shift: 'Morning (6 AM - 2 PM)',
+                    joiningDate: getOffsetDate(-52),
+                    employmentStatus: 'Active',
+                    resignedDate: null,
+                    resignReason: '',
+                    baseSalary: 24000,
+                    bonus: 1500,
+                    deduction: 0,
+                    todayStatus: 'Present',
+                    daysPresentThisMonth: 22,
+                    avatarColor: 'bg-indigo-600',
+                    attendanceLog: {}
+                },
+                {
+                    id: 'S02',
+                    username: 'pooja',
+                    password: '1111',
+                    name: 'Pooja Sharma',
+                    trainerTag: 'Pooja (Fitness)',
+                    roleTitle: 'Fitness & Cardio Trainer',
+                    category: 'Trainer',
+                    shift: 'Evening (2 PM - 10 PM)',
+                    joiningDate: getOffsetDate(-40),
+                    employmentStatus: 'Active',
+                    resignedDate: null,
+                    resignReason: '',
+                    baseSalary: 21000,
+                    bonus: 1000,
+                    deduction: 500,
+                    todayStatus: 'Unmarked',
+                    daysPresentThisMonth: 21,
+                    avatarColor: 'bg-purple-600',
+                    attendanceLog: {}
+                },
+                {
+                    id: 'S03',
+                    username: 'raju',
+                    password: '2222',
+                    name: 'Raju Kumar',
+                    trainerTag: '',
+                    roleTitle: 'Gym Cleaner & Sweeper',
+                    category: 'Worker',
+                    shift: 'Morning (6 AM - 2 PM)',
+                    joiningDate: getOffsetDate(-65),
+                    employmentStatus: 'Active',
+                    resignedDate: null,
+                    resignReason: '',
+                    baseSalary: 12000,
+                    bonus: 500,
+                    deduction: 0,
+                    todayStatus: 'Unmarked',
+                    daysPresentThisMonth: 24,
+                    avatarColor: 'bg-emerald-600',
+                    attendanceLog: {}
+                },
+                {
+                    id: 'S04',
+                    username: 'sunita',
+                    password: '2222',
+                    name: 'Sunita Devi',
+                    trainerTag: '',
+                    roleTitle: 'Housekeeping & Cleaner',
+                    category: 'Worker',
+                    shift: 'Evening (2 PM - 10 PM)',
+                    joiningDate: getOffsetDate(-34),
+                    employmentStatus: 'Active',
+                    resignedDate: null,
+                    resignReason: '',
+                    baseSalary: 11500,
+                    bonus: 0,
+                    deduction: 0,
+                    todayStatus: 'Absent',
+                    daysPresentThisMonth: 20,
+                    avatarColor: 'bg-amber-600',
+                    attendanceLog: {}
+                },
+                {
+                    id: 'S05',
+                    username: 'deepak',
+                    password: '1111',
+                    name: 'Deepak Nair',
+                    trainerTag: '',
+                    roleTitle: 'Former Strength Coach',
+                    category: 'Trainer',
+                    shift: 'Morning (6 AM - 2 PM)',
+                    joiningDate: getOffsetDate(-90),
+                    employmentStatus: 'Resigned',
+                    resignedDate: getOffsetDate(-10),
+                    resignReason: 'Relocated to another city',
+                    baseSalary: 20000,
+                    bonus: 0,
+                    deduction: 0,
+                    todayStatus: 'Absent',
+                    daysPresentThisMonth: 14,
+                    avatarColor: 'bg-slate-500',
+                    attendanceLog: {}
+                }
+            ],
+            leaveRequests: [
+                {
+                    id: 'LR01',
+                    staffId: 'S03',
+                    staffName: 'Raju Kumar (Worker)',
+                    reason: '🏠 Home Work',
+                    day: 'Tomorrow',
+                    status: 'Pending'
+                }
+            ]
+        };
+
+        let selectedFreezeReason = 'Out of Station / Travel';
+        let selectedKioskReason = '🤒 Sick / Unwell';
+        let selectedKioskDay = 'Today';
+        let activeCalendarStaffId = null;
+
+        function seedAttendanceHistories() {
+            const today = getOffsetDate(0);
+            state.staff.forEach((s, idx) => {
+                if (Object.keys(s.attendanceLog).length > 0) return;
+                const endLimit = s.employmentStatus === 'Resigned' && s.resignedDate ? s.resignedDate : today;
+                const totalDays = Math.max(0, daysBetween(s.joiningDate, endLimit));
+                for (let i = 0; i <= totalDays; i++) {
+                    const d = new Date(s.joiningDate);
+                    d.setDate(d.getDate() + i);
+                    const iso = d.toISOString().split('T')[0];
+                    if (iso === today && s.employmentStatus === 'Active') {
+                        if (s.todayStatus !== 'Unmarked') {
+                            s.attendanceLog[iso] = s.todayStatus;
+                        }
+                    } else {
+                        const hash = (i + idx * 3) % 11;
+                        if (hash === 4) s.attendanceLog[iso] = 'Absent';
+                        else if (hash === 9) s.attendanceLog[iso] = 'Leave';
+                        else s.attendanceLog[iso] = 'Present';
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            seedAttendanceHistories();
+            document.getElementById('mem-expiry').value = getOffsetDate(90);
+            const joinInput = document.getElementById('staff-joining');
+            if (joinInput) joinInput.value = getOffsetDate(0);
+            lucide.createIcons();
+        });
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value.trim();
+            authenticateUser(username, password, 'dashboard');
+        }
+
+        function authenticateUser(username, password, initialAdminTab = 'dashboard') {
+            if (username === state.adminAccount.username && password === state.adminAccount.password) {
+                currentUser = {
+                    role: 'admin',
+                    id: state.adminAccount.id,
+                    name: state.adminAccount.name
+                };
+                enterAppShell(initialAdminTab);
+                return;
+            }
+
+            const matchedStaff = state.staff.find(
+                s => s.username.toLowerCase() === username && s.password === password
+            );
+
+            if (matchedStaff) {
+                if (matchedStaff.employmentStatus === 'Resigned') {
+                    showToast(`Access Revoked: ${matchedStaff.name} is marked as Resigned.`, 'warning');
+                    return;
+                }
+                currentUser = {
+                    role: matchedStaff.category === 'Trainer' ? 'trainer' : 'worker',
+                    id: matchedStaff.id,
+                    name: matchedStaff.name
+                };
+                enterAppShell();
+                return;
+            }
+
+            showToast('Invalid Username or PIN. Use the 1-click demo buttons.', 'warning');
+        }
+
+        function enterAppShell(initialAdminTab = 'dashboard') {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+
+            const ownerView = document.getElementById('owner-view');
+            const trainerView = document.getElementById('trainer-view');
+            const workerView = document.getElementById('worker-view');
+            const mobNav = document.getElementById('mobile-bottom-nav');
+            const badge = document.getElementById('header-user-badge');
+            const subtitle = document.getElementById('header-role-subtitle');
+
+            ownerView.classList.add('hidden');
+            trainerView.classList.add('hidden');
+            workerView.classList.add('hidden');
+            mobNav.classList.add('hidden');
+
+            if (currentUser.role === 'admin') {
+                ownerView.classList.remove('hidden');
+                mobNav.classList.remove('hidden');
+                badge.innerText = '🛡️ Admin Access';
+                subtitle.innerText = 'Full Gym Management & Approvals';
+                switchTab(initialAdminTab);
+            } else if (currentUser.role === 'trainer') {
+                trainerView.classList.remove('hidden');
+                badge.innerText = `💪 Trainer: ${currentUser.name}`;
+                subtitle.innerText = 'Trainer Shift & Assigned Clients';
+            } else if (currentUser.role === 'worker') {
+                workerView.classList.remove('hidden');
+                badge.innerText = `🧹 Staff: ${currentUser.name}`;
+                subtitle.innerText = 'Self-Service Attendance & Leave';
+            }
+
+            renderAll();
+            showToast(`Logged in as ${currentUser.name}`);
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            document.getElementById('app-shell').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function renderAll() {
+            if (!currentUser) return;
+            if (currentUser.role === 'admin') {
+                renderDashboard();
+                renderMembers();
+                renderLeads();
+                renderStaff();
+                renderPayroll();
+            } else if (currentUser.role === 'trainer') {
+                renderTrainerDashboard();
+            } else if (currentUser.role === 'worker') {
+                renderWorkerDashboard();
+            }
+            lucide.createIcons();
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'success'
+                ? 'bg-slate-900 text-white border-emerald-500'
+                : 'bg-rose-950 text-rose-100 border-rose-500';
+            toast.className = `${colors} border-l-4 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-tab active-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap bg-white text-indigo-600 border-t border-x border-slate-200 shadow-sm';
+                } else {
+                    btn.className = 'nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100';
+                }
+            });
+
+            document.querySelectorAll('.mob-tab').forEach(btn => {
+                if (btn.dataset.mobTab === tabName) {
+                    btn.classList.add('text-indigo-600', 'font-bold');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('text-indigo-600', 'font-bold');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function renderDashboard() {
+            const today = getOffsetDate(0);
+            const activeCount = state.members.filter(m => m.status === 'Active').length;
+            const frozenCount = state.members.filter(m => m.status === 'Frozen').length;
+            const totalPendingDues = state.members.filter(m => m.status !== 'Archived').reduce((sum, m) => sum + (m.totalFee - m.paidFee), 0);
+            const activeStaff = state.staff.filter(s => s.employmentStatus === 'Active');
+            const presentStaff = activeStaff.filter(s => s.todayStatus === 'Present').length;
+
+            document.getElementById('kpi-cards').innerHTML = `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Active Members</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mt-1">${activeCount} <span class="text-xs font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full">${frozenCount} Frozen</span></p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Pending Fee Dues</p>
+                    <p class="text-2xl font-extrabold text-rose-600 mt-1">₹${totalPendingDues.toLocaleString('en-IN')}</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Open Walk-in Leads</p>
+                    <p class="text-2xl font-extrabold text-amber-600 mt-1">${state.leads.length}</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Active Staff Present</p>
+                    <p class="text-2xl font-extrabold text-emerald-600 mt-1">${presentStaff} / ${activeStaff.length}</p>
+                </div>
+            `;
+
+            const urgentMembers = state.members.filter(m => m.status !== 'Archived' && ((m.totalFee - m.paidFee > 0) || daysBetween(today, m.expiry) <= 7));
+            document.getElementById('dashboard-renewals').innerHTML = urgentMembers.length ? urgentMembers.map(m => {
+                const due = m.totalFee - m.paidFee;
+                const daysLeft = daysBetween(today, m.expiry);
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div>
+                            <p class="font-bold text-sm text-slate-900">${m.name}</p>
+                            <p class="text-xs text-slate-500">
+                                ${due > 0 ? `<span class="text-rose-600 font-semibold">₹${due} Balance Due</span> • ` : ''}
+                                ${daysLeft <= 7 ? `<span class="text-amber-600 font-semibold">Expires in ${daysLeft}d</span>` : `Valid till ${m.expiry}`}
+                            </p>
+                        </div>
+                        <button onclick="sendWhatsAppReminder('${m.name}', '${m.phone}', ${due}, '${m.expiry}')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Remind
+                        </button>
+                    </div>
+                `;
+            }).join('') : `<p class="text-xs text-slate-400 py-4 text-center">All members are paid up & active!</p>`;
+
+            const pendingLeaves = state.leaveRequests.filter(l => l.status === 'Pending');
+            document.getElementById('dashboard-staff-alerts').innerHTML = `
+                ${pendingLeaves.map(l => `
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">Leave Request</span>
+                            <p class="font-bold text-sm text-slate-900 mt-1">${l.staffName} — ${l.reason} (${l.day})</p>
+                        </div>
+                        <div class="flex gap-1.5">
+                            <button onclick="handleLeaveDecision('${l.id}', 'Approved')" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">Approve</button>
+                            <button onclick="handleLeaveDecision('${l.id}', 'Rejected')" class="bg-rose-100 text-rose-800 px-2.5 py-1.5 rounded-lg text-xs font-bold">Decline</button>
+                        </div>
+                    </div>
+                `).join('')}
+                ${activeStaff.map(s => `
+                    <div class="flex items-center justify-between py-2 border-b border-slate-100 last:border-none">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full ${s.todayStatus === 'Present' ? 'bg-emerald-500' : (s.todayStatus === 'Absent' ? 'bg-rose-500' : 'bg-amber-400')}"></span>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${s.name} <span class="text-slate-400 font-normal">(${s.category})</span></p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${s.todayStatus === 'Present' ? 'bg-emerald-50 text-emerald-700' : (s.todayStatus === 'Absent' ? 'bg-rose-50 text-rose-700' : 'bg-amber-50 text-amber-700')}">
+                            ${s.todayStatus}
+                        </span>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function renderMembers() {
+            const search = (document.getElementById('member-search')?.value || '').toLowerCase();
+            const filter = document.getElementById('member-filter')?.value || 'ALL';
+            const today = getOffsetDate(0);
+
+            const filtered = state.members.filter(m => {
+                const matchesSearch = m.name.toLowerCase().includes(search) || m.phone.includes(search);
+                if (!matchesSearch) return false;
+                if (filter === 'ALL') return m.status !== 'Archived';
+                if (filter === 'Active') return m.status === 'Active';
+                if (filter === 'Frozen') return m.status === 'Frozen';
+                if (filter === 'Archived') return m.status === 'Archived';
+                if (filter === 'Expiring') return m.status !== 'Archived' && ((m.totalFee - m.paidFee > 0) || daysBetween(today, m.expiry) <= 7);
+                return true;
+            });
+
+            document.getElementById('members-list').innerHTML = filtered.length ? filtered.map(m => {
+                const due = m.totalFee - m.paidFee;
+                const isFrozen = m.status === 'Frozen';
+                const isArchived = m.status === 'Archived';
+                const frozenDays = isFrozen && m.frozenDate ? Math.max(1, daysBetween(m.frozenDate, today)) : 0;
+
+                const statusBadge = isArchived
+                    ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">📦 Archived</span>`
+                    : (isFrozen
+                        ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">❄️ Frozen (${frozenDays}d)</span>`
+                        : `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">● Active</span>`);
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isArchived ? 'border-slate-300 bg-slate-50/70' : (isFrozen ? 'border-sky-300 bg-sky-50/20' : 'border-slate-200')} p-5 shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h3 class="font-extrabold text-base text-slate-900">${m.name}</h3>
+                                    <p class="text-xs text-slate-500">${m.phone} • ${m.plan}</p>
+                                </div>
+                                ${statusBadge}
+                            </div>
+
+                            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                                <div>
+                                    <span class="text-slate-400 block">Valid Until</span>
+                                    <strong class="text-slate-800">${m.expiry}</strong>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 block">Fee Status</span>
+                                    ${due > 0
+                                        ? `<strong class="text-rose-600">₹${due} Due</strong>`
+                                        : `<strong class="text-emerald-600">Paid Full (₹${m.totalFee})</strong>`}
+                                </div>
+                            </div>
+
+                            ${(isFrozen || isArchived) && m.freezeReason ? `<p class="mt-2 text-[11px] text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">Note: ${m.freezeReason}</p>` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                            ${isArchived ? `
+                                <button onclick="reactivateMember('${m.id}')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Re-Activate Old Member
+                                </button>
+                            ` : `
+                                <button onclick="openEditMember('${m.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
+                                </button>
+                                ${isFrozen ? `
+                                    <button onclick="unfreezeMember('${m.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Unfreeze (+${frozenDays}d)
+                                    </button>
+                                ` : `
+                                    <button onclick="openFreezeModal('${m.id}')" class="flex-1 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                        <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Freeze
+                                    </button>
+                                `}
+                                <button onclick="archiveMember('${m.id}')" title="Move old customer to archive" class="bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold text-xs py-2 px-2.5 rounded-xl">
+                                    <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+                                </button>
+                                ${due > 0 ? `
+                                    <button onclick="clearMemberDue('${m.id}')" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs py-2 px-3 rounded-xl">
+                                        ✓ Collect ₹${due} Balance Due
+                                    </button>
+                                ` : ''}
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">No members found in this filter.</div>`;
+        }
+
+        function renderLeads() {
+            document.getElementById('leads-list').innerHTML = state.leads.length ? state.leads.map(l => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${l.temp === 'Hot' ? 'bg-rose-100 text-rose-800' : (l.temp === 'Trial' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800')}">
+                                ${l.temp === 'Hot' ? '🔥 Hot Lead' : (l.temp === 'Trial' ? '👟 Free Trial' : '🌤️ Warm')}
+                            </span>
+                            <span class="text-[11px] text-slate-400">${l.date}</span>
+                        </div>
+                        <h3 class="font-extrabold text-base text-slate-900 mt-3">${l.name}</h3>
+                        <p class="text-xs text-slate-500">${l.phone} • Goal: <strong>${l.goal}</strong></p>
+                    </div>
+                    <div class="flex gap-2 pt-2 border-t border-slate-100">
+                        <button onclick="sendWhatsAppLead('${l.name}', '${l.phone}')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+                        </button>
+                        <button onclick="convertLeadToMember('${l.id}')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Convert
+                        </button>
+                    </div>
+                </div>
+            `).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">No open walk-in leads right now.</div>`;
+        }
+
+        function renderStaff() {
+            const statusFilter = document.getElementById('staff-status-filter')?.value || 'Active';
+            const pending = state.leaveRequests.filter(l => l.status === 'Pending');
+            const approvalBox = document.getElementById('leave-approvals-box');
+            if (pending.length > 0) {
+                approvalBox.classList.remove('hidden');
+                document.getElementById('pending-leaves-list').innerHTML = pending.map(l => `
+                    <div class="bg-white p-3.5 rounded-xl border border-amber-300 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="font-bold text-sm text-slate-900">${l.staffName}</p>
+                            <p class="text-xs text-slate-600">${l.reason} • <strong>${l.day}</strong></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="handleLeaveDecision('${l.id}', 'Approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold">✓ Approve</button>
+                            <button onclick="handleLeaveDecision('${l.id}', 'Rejected')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-bold">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                approvalBox.classList.add('hidden');
+            }
+
+            const filteredStaff = state.staff.filter(s => {
+                if (statusFilter === 'ALL') return true;
+                return s.employmentStatus === statusFilter;
+            });
+
+            document.getElementById('staff-list').innerHTML = filteredStaff.map(s => {
+                const isTrainer = s.category === 'Trainer';
+                const isResigned = s.employmentStatus === 'Resigned';
+                const stats = getStaffAttendanceStats(s);
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isResigned ? 'border-slate-300 bg-slate-50/70' : 'border-slate-200'} p-5 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-2xl ${s.avatarColor} text-white font-extrabold flex items-center justify-center text-base">
+                                    ${s.name.charAt(0)}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h3 class="font-extrabold text-base text-slate-900">${s.name}</h3>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isTrainer ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-900'}">
+                                            ${isTrainer ? '💪 Trainer' : '🧹 Support Worker'}
+                                        </span>
+                                        ${isResigned ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Resigned (${s.resignedDate})</span>` : ''}
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-0.5">Joined: <strong>${s.joiningDate}</strong> • Present: <strong>${stats.totalPresent}d</strong> total</p>
+                                    <p class="text-[11px] font-mono text-slate-400 mt-0.5">${isResigned ? `Login Disabled • ${s.resignReason}` : `Login: ${s.username} / PIN: ${s.password} • Base: ₹${s.baseSalary.toLocaleString('en-IN')}`}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openAttendanceCalendar('${s.id}')" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                                <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Monthly Calendar
+                            </button>
+                            <button onclick="openSalarySlip('${s.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Pay Slip
+                            </button>
+                            ${!isResigned ? `
+                                <button onclick="markStaffResigned('${s.id}')" title="Mark Staff as Resigned" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2.5 rounded-xl">
+                                    Resign
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        ${!isResigned ? `
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold text-slate-600 pl-2">Today: <span class="${s.todayStatus === 'Present' ? 'text-emerald-700' : (s.todayStatus === 'Absent' ? 'text-rose-700' : 'text-amber-700')}">${s.todayStatus}</span></span>
+                                <div class="flex gap-1.5">
+                                    <button onclick="toggleStaffAttendance('${s.id}', 'Present')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${s.todayStatus === 'Present' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
+                                        ✓ Present
+                                    </button>
+                                    <button onclick="toggleStaffAttendance('${s.id}', 'Absent')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${s.todayStatus === 'Absent' ? 'bg-rose-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
+                                        ✕ Absent
+                                    </button>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function calculatePayrollForStaff(s) {
+            const stats = getStaffAttendanceStats(s);
+            const perDayRate = s.baseSalary / 30;
+            const unpaidAbsences = Math.max(0, stats.monthAbsent - 2);
+            const payableDays = Math.max(0, 30 - unpaidAbsences);
+            const earnedBase = Math.round(perDayRate * payableDays);
+            const netPayable = Math.max(0, earnedBase + (s.bonus || 0) - (s.deduction || 0));
+
+            return {
+                perDayRate: Math.round(perDayRate),
+                monthPresent: stats.monthPresent,
+                monthAbsent: stats.monthAbsent,
+                monthLeave: stats.monthLeave,
+                payableDays,
+                earnedBase,
+                bonus: s.bonus || 0,
+                deduction: s.deduction || 0,
+                netPayable
+            };
+        }
+
+        function renderPayroll() {
+            const container = document.getElementById('payroll-list');
+            if (!container) return;
+
+            container.innerHTML = state.staff.map(s => {
+                const pay = calculatePayrollForStaff(s);
+                const isResigned = s.employmentStatus === 'Resigned';
+
+                return `
+                    <div class="bg-white rounded-2xl border ${isResigned ? 'border-slate-300 bg-slate-50/60' : 'border-slate-200'} p-5 shadow-sm space-y-4">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-extrabold text-base text-slate-900">${s.name}</h3>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.category === 'Trainer' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-900'}">${s.category}</span>
+                                    ${isResigned ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Final Settlement</span>` : ''}
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Joined: ${s.joiningDate} • Base: ₹${s.baseSalary.toLocaleString('en-IN')}/mo (₹${pay.perDayRate}/day)</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] text-slate-400 block">Net Payable</span>
+                                <span class="text-xl font-extrabold text-emerald-600">₹${pay.netPayable.toLocaleString('en-IN')}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200 text-center text-xs">
+                            <div>
+                                <span class="text-slate-400 block">Present (30d)</span>
+                                <strong class="text-emerald-700 text-sm">${pay.monthPresent} Days</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Absent / Leave</span>
+                                <strong class="text-rose-600 text-sm">${pay.monthAbsent}A / ${pay.monthLeave}L</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-400 block">Payable Days</span>
+                                <strong class="text-slate-900 text-sm">${pay.payableDays} / 30</strong>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openEditSalaryModal('${s.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                                <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Edit Salary / Bonus
+                            </button>
+                            <button onclick="openSalarySlip('${s.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs">
+                                <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Salary Slip (PDF)
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTrainerDashboard() {
+            const trainer = state.staff.find(s => s.id === currentUser.id);
+            if (!trainer) return;
+
+            const isPresent = trainer.todayStatus === 'Present';
+            const isAbsent = trainer.todayStatus === 'Absent';
+            const isUnmarked = trainer.todayStatus === 'Unmarked';
+            const stats = getStaffAttendanceStats(trainer);
+            const pay = calculatePayrollForStaff(trainer);
+            const assignedMembers = state.members.filter(m =>
+                m.status !== 'Archived' && (m.trainer.toLowerCase().includes(trainer.name.split(' ')[0].toLowerCase()) || m.trainer === 'General Floor')
+            );
+            const myLeaves = state.leaveRequests.filter(l => l.staffId === trainer.id);
+
+            const statusBannerHtml = isUnmarked
+                ? `<div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">⏰</span>
+                            <div>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Action Required: Today's Attendance Not Marked</p>
+                                <p class="text-sm font-bold text-slate-900">Please mark whether you are Present or Absent for today (${getOffsetDate(0)}).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Present')" class="tap-card bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow">✓ Mark Present</button>
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Absent')" class="tap-card bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow">✕ Mark Absent</button>
+                        </div>
+                   </div>`
+                : `<div class="${isPresent ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'} border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Today's Attendance Status</span>
+                            <p class="text-base font-extrabold">${isPresent ? '✓ Marked Present Today' : '✕ Marked Absent Today'}</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Present')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${isPresent ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Present</button>
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Absent')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${isAbsent ? 'bg-rose-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Absent</button>
+                        </div>
+                   </div>`;
+
+            document.getElementById('trainer-view').innerHTML = `
+                <div class="bg-gradient-to-r from-indigo-900 to-purple-900 text-white p-6 rounded-3xl shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="bg-white/15 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full">${trainer.roleTitle}</span>
+                        <h2 class="text-2xl font-extrabold mt-2">Welcome, ${trainer.name}</h2>
+                        <p class="text-indigo-200 text-xs mt-1">Joined: ${trainer.joiningDate} • Total Present Since Joining: <strong>${stats.totalPresent} Days</strong></p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openKioskLeaveModal('${trainer.id}')" class="tap-card bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 px-4 rounded-2xl text-xs flex items-center gap-1.5 shadow">
+                            <i data-lucide="calendar-off" class="w-4 h-4"></i> Request Leave
+                        </button>
+                    </div>
+                </div>
+
+                ${statusBannerHtml}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="openAttendanceCalendar('${trainer.id}')" class="tap-card bg-white hover:bg-indigo-50 border border-slate-200 p-4 rounded-2xl shadow-sm flex items-center justify-between text-left">
+                        <div>
+                            <span class="text-xs font-extrabold text-indigo-700 block">Monthly Attendance Calendar</span>
+                            <span class="text-[11px] text-slate-500">Filter by month or date range from ${trainer.joiningDate}</span>
+                        </div>
+                        <i data-lucide="calendar-days" class="w-6 h-6 text-indigo-600"></i>
+                    </button>
+                    <button onclick="openSalarySlip('${trainer.id}')" class="tap-card bg-white hover:bg-emerald-50 border border-slate-200 p-4 rounded-2xl shadow-sm flex items-center justify-between text-left">
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-700 block">My Salary Slip (₹${pay.netPayable.toLocaleString('en-IN')})</span>
+                            <span class="text-[11px] text-slate-500">Download official PDF pay slip</span>
+                        </div>
+                        <i data-lucide="file-down" class="w-6 h-6 text-emerald-600"></i>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-900">Your Assigned Floor Members (${assignedMembers.length})</h3>
+                        <p class="text-xs text-slate-500">Track active workout clients and plan statuses (Financial billing hidden for trainer privacy).</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${assignedMembers.map(m => `
+                            <div class="p-4 rounded-2xl border ${m.status === 'Frozen' ? 'border-sky-200 bg-sky-50/40' : 'border-slate-200 bg-slate-50/50'} flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">${m.name}</p>
+                                    <p class="text-xs text-slate-500">Plan: ${m.plan} • Valid till ${m.expiry}</p>
+                                </div>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${m.status === 'Frozen' ? 'bg-sky-100 text-sky-800' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${m.status}
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+                    <h3 class="font-extrabold text-sm text-slate-900">Your Leave Requests</h3>
+                    ${myLeaves.length ? myLeaves.map(l => `
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <div>
+                                <p class="text-xs font-bold text-slate-900">${l.reason} — <span class="text-indigo-600">${l.day}</span></p>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${l.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (l.status === 'Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800')}">
+                                ${l.status}
+                            </span>
+                        </div>
+                    `).join('') : `<p class="text-xs text-slate-400">No leave requests submitted yet.</p>`}
+                </div>
+            `;
+        }
+
+        function renderWorkerDashboard() {
+            const worker = state.staff.find(s => s.id === currentUser.id);
+            if (!worker) return;
+
+            const isPresent = worker.todayStatus === 'Present';
+            const isAbsent = worker.todayStatus === 'Absent';
+            const stats = getStaffAttendanceStats(worker);
+            const pay = calculatePayrollForStaff(worker);
+            const myLeaves = state.leaveRequests.filter(l => l.staffId === worker.id);
+
+            const bannerColors = isPresent
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                : (isAbsent ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-amber-50 border-amber-300 text-amber-950');
+
+            const bannerLabel = isPresent
+                ? '✓ Marked Present Today'
+                : (isAbsent ? '✕ Marked Absent Today' : '⏰ Not Marked Yet — Tap Below to Mark');
+
+            document.getElementById('worker-view').innerHTML = `
+                <div class="bg-white rounded-3xl border-2 ${isPresent ? 'border-emerald-500' : (isAbsent ? 'border-rose-400' : 'border-amber-400')} p-6 shadow-lg space-y-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl ${worker.avatarColor} text-white font-extrabold text-2xl flex items-center justify-center shadow">
+                            ${worker.name.charAt(0)}
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">${worker.roleTitle}</span>
+                            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">${worker.name}</h2>
+                            <p class="text-xs text-slate-500">Joined: ${worker.joiningDate} • ${worker.shift}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl border ${bannerColors} flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider opacity-75">Today's Attendance (${getOffsetDate(0)})</p>
+                            <p class="text-base sm:text-lg font-extrabold mt-0.5">${bannerLabel}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs opacity-75">Since Joining</p>
+                            <p class="text-lg font-extrabold">${stats.totalPresent} Days</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button onclick="kioskMarkStatus('${worker.id}', 'Present')" class="tap-card ${isPresent ? 'bg-emerald-600 text-white border-2 border-emerald-700' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-2 border-emerald-500'} font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm">
+                            <span class="text-2xl">👍</span>
+                            <span>Present</span>
+                            <span class="text-[10px] font-normal opacity-80">On Duty</span>
+                        </button>
+                        <button onclick="kioskMarkStatus('${worker.id}', 'Absent')" class="tap-card ${isAbsent ? 'bg-rose-600 text-white border-2 border-rose-700' : 'bg-rose-50 hover:bg-rose-100 text-rose-950 border-2 border-rose-400'} font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm">
+                            <span class="text-2xl">✋</span>
+                            <span>Absent</span>
+                            <span class="text-[10px] font-normal opacity-80">Off Today</span>
+                        </button>
+                        <button onclick="openKioskLeaveModal('${worker.id}')" class="tap-card bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm">
+                            <span class="text-2xl">🗓️</span>
+                            <span>Leave</span>
+                            <span class="text-[10px] font-normal opacity-80">Request</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="openAttendanceCalendar('${worker.id}')" class="tap-card bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold py-3.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 border border-indigo-200">
+                            <i data-lucide="calendar-days" class="w-4 h-4"></i> Monthly Calendar
+                        </button>
+                        <button onclick="openSalarySlip('${worker.id}')" class="tap-card bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+                            <i data-lucide="file-down" class="w-4 h-4"></i> Salary Slip (₹${pay.netPayable.toLocaleString('en-IN')})
+                        </button>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 space-y-2.5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">My Leave Requests</h3>
+                        ${myLeaves.length ? myLeaves.map(l => `
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="text-xs font-bold text-slate-800">${l.reason} (${l.day})</span>
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${l.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (l.status === 'Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800')}">
+                                    ${l.status}
+                                </span>
+                            </div>
+                        `).join('') : `<p class="text-xs text-slate-400">No leave requests submitted.</p>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Modal & CRUD Helpers
+        function openModal(modalId) {
+            document.getElementById('modal-backdrop').classList.remove('hidden');
+            document.querySelectorAll('.modal-box').forEach(box => box.classList.add('hidden'));
+            document.getElementById(modalId).classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAllModals() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+            document.querySelectorAll('.modal-box').forEach(box => box.classList.add('hidden'));
+            const formMem = document.getElementById('form-member');
+            if (formMem) formMem.reset();
+            document.getElementById('mem-id').value = '';
+            document.getElementById('member-modal-title').innerText = 'Register New Member';
+        }
+
+        function autoFillFee() {
+            const select = document.getElementById('mem-plan');
+            const opt = select.options[select.selectedIndex];
+            const fee = opt.dataset.fee;
+            const days = parseInt(opt.dataset.days, 10);
+            document.getElementById('mem-total-fee').value = fee;
+            document.getElementById('mem-paid-fee').value = fee;
+            document.getElementById('mem-expiry').value = getOffsetDate(days);
+        }
+
+        function saveMember(e) {
+            e.preventDefault();
+            const id = document.getElementById('mem-id').value;
+            const memberData = {
+                id: id || 'M' + Math.floor(100 + Math.random() * 900),
+                name: document.getElementById('mem-name').value.trim(),
+                phone: document.getElementById('mem-phone').value.trim(),
+                trainer: document.getElementById('mem-trainer').value,
+                plan: document.getElementById('mem-plan').value,
+                expiry: document.getElementById('mem-expiry').value,
+                totalFee: Number(document.getElementById('mem-total-fee').value),
+                paidFee: Number(document.getElementById('mem-paid-fee').value),
+                status: 'Active',
+                frozenDate: null,
+                freezeReason: ''
+            };
+
+            if (id) {
+                const idx = state.members.findIndex(m => m.id === id);
+                if (idx !== -1) {
+                    memberData.status = state.members[idx].status;
+                    memberData.frozenDate = state.members[idx].frozenDate;
+                    memberData.freezeReason = state.members[idx].freezeReason;
+                    state.members[idx] = memberData;
+                    showToast(`Updated ${memberData.name}'s profile!`);
+                }
+            } else {
+                state.members.unshift(memberData);
+                showToast(`Welcome ${memberData.name}! Membership activated.`);
+            }
+            closeAllModals();
+            renderAll();
+        }
+
+        function openEditMember(id) {
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('member-modal-title').innerText = 'Edit Member Details';
+            document.getElementById('mem-id').value = m.id;
+            document.getElementById('mem-name').value = m.name;
+            document.getElementById('mem-phone').value = m.phone;
+            document.getElementById('mem-trainer').value = m.trainer;
+            document.getElementById('mem-plan').value = m.plan;
+            document.getElementById('mem-expiry').value = m.expiry;
+            document.getElementById('mem-total-fee').value = m.totalFee;
+            document.getElementById('mem-paid-fee').value = m.paidFee;
+            openModal('modal-add-member');
+        }
+
+        function clearMemberDue(id) {
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            const due = m.totalFee - m.paidFee;
+            m.paidFee = m.totalFee;
+            showToast(`Collected ₹${due} balance from ${m.name}!`);
+            renderAll();
+        }
+
+        function openFreezeModal(id) {
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            document.getElementById('freeze-member-id').value = m.id;
+            document.getElementById('freeze-member-name').innerText = m.name;
+            openModal('modal-freeze');
+        }
+
+        function selectFreezeReason(btn, reason) {
+            selectedFreezeReason = reason;
+            document.querySelectorAll('.freeze-reason-btn').forEach(b => {
+                b.className = 'freeze-reason-btn border border-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl';
+            });
+            btn.className = 'freeze-reason-btn border-2 border-sky-500 bg-sky-50 text-sky-900 font-semibold text-xs py-2.5 px-3 rounded-xl';
+        }
+
+        function confirmFreezeMember() {
+            const id = document.getElementById('freeze-member-id').value;
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            m.status = 'Frozen';
+            m.frozenDate = getOffsetDate(0);
+            m.freezeReason = selectedFreezeReason;
+            closeAllModals();
+            showToast(`❄️ ${m.name}'s membership is now FROZEN.`);
+            renderAll();
+        }
+
+        function unfreezeMember(id) {
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            const today = getOffsetDate(0);
+            const pausedDays = Math.max(1, daysBetween(m.frozenDate, today));
+            const exp = new Date(m.expiry);
+            exp.setDate(exp.getDate() + pausedDays);
+            m.expiry = exp.toISOString().split('T')[0];
+            m.status = 'Active';
+            m.frozenDate = null;
+            m.freezeReason = '';
+            showToast(`▶️ Unfrozen! Extended ${m.name}'s expiry by +${pausedDays} days.`);
+            renderAll();
+        }
+
+        function archiveMember(id) {
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            m.status = 'Archived';
+            m.freezeReason = 'Archived by Admin on ' + getOffsetDate(0);
+            showToast(`📦 ${m.name} moved to Old / Archived Customers.`);
+            renderAll();
+        }
+
+        function reactivateMember(id) {
+            const m = state.members.find(x => x.id === id);
+            if (!m) return;
+            m.status = 'Active';
+            m.expiry = getOffsetDate(30);
+            m.freezeReason = '';
+            showToast(`✓ ${m.name} re-activated with a fresh 30-day cycle!`);
+            renderAll();
+        }
+
+        function saveLead(e) {
+            e.preventDefault();
+            const newLead = {
+                id: 'L' + Math.floor(100 + Math.random() * 900),
+                name: document.getElementById('lead-name').value.trim(),
+                phone: document.getElementById('lead-phone').value.trim(),
+                goal: document.getElementById('lead-goal').value,
+                temp: document.getElementById('lead-temp').value,
+                date: 'Just now'
+            };
+            state.leads.unshift(newLead);
+            e.target.reset();
+            closeAllModals();
+            showToast(`Walk-in lead ${newLead.name} saved!`);
+            renderAll();
+        }
+
+        function convertLeadToMember(leadId) {
+            const idx = state.leads.findIndex(l => l.id === leadId);
+            if (idx === -1) return;
+            const lead = state.leads[idx];
+            state.leads.splice(idx, 1);
+            renderAll();
+            switchTab('members');
+            openModal('modal-add-member');
+            document.getElementById('mem-name').value = lead.name;
+            document.getElementById('mem-phone').value = lead.phone;
+            showToast(`Converting ${lead.name} — confirm plan & fee!`);
+        }
+
+        function saveStaff(e) {
+            e.preventDefault();
+            const name = document.getElementById('staff-name').value.trim();
+            const category = document.getElementById('staff-category').value;
+            const shift = document.getElementById('staff-shift').value;
+            const joiningDate = document.getElementById('staff-joining').value || getOffsetDate(0);
+            const baseSalary = Number(document.getElementById('staff-salary').value) || 12000;
+            const username = document.getElementById('staff-username').value.trim().toLowerCase();
+            const password = document.getElementById('staff-pin').value.trim();
+
+            const newStaff = {
+                id: 'S' + Math.floor(10 + Math.random() * 90),
+                username,
+                password,
+                name,
+                trainerTag: category === 'Trainer' ? name : '',
+                roleTitle: category === 'Trainer' ? 'Floor Trainer' : 'Support Worker / Cleaner',
+                category,
+                shift,
+                joiningDate,
+                employmentStatus: 'Active',
+                resignedDate: null,
+                resignReason: '',
+                baseSalary,
+                bonus: 0,
+                deduction: 0,
+                todayStatus: 'Present',
+                daysPresentThisMonth: 1,
+                avatarColor: category === 'Trainer' ? 'bg-indigo-600' : 'bg-emerald-600',
+                attendanceLog: {}
+            };
+            state.staff.push(newStaff);
+            seedAttendanceHistories();
+            e.target.reset();
+            closeAllModals();
+            showToast(`${name} added! Login: ${username} / PIN: ${password}`);
+            renderAll();
+        }
+
+        function markStaffResigned(id) {
+            const s = state.staff.find(x => x.id === id);
+            if (!s) return;
+            s.employmentStatus = 'Resigned';
+            s.resignedDate = getOffsetDate(0);
+            s.resignReason = 'Offboarded by Admin (Login revoked, records preserved)';
+            showToast(`${s.name} marked as Resigned. Login disabled & final settlement preserved.`);
+            renderAll();
+        }
+
+        function toggleStaffAttendance(id, status) {
+            const s = state.staff.find(x => x.id === id);
+            if (!s || s.todayStatus === status) return;
+            const today = getOffsetDate(0);
+            const prevStatus = s.todayStatus;
+            s.todayStatus = status;
+            s.attendanceLog[today] = status;
+            if (status === 'Present' && prevStatus !== 'Present') s.daysPresentThisMonth += 1;
+            else if (status !== 'Present' && prevStatus === 'Present') s.daysPresentThisMonth = Math.max(0, s.daysPresentThisMonth - 1);
+            showToast(`${s.name} marked ${status}`);
+            renderAll();
+        }
+
+        function kioskMarkStatus(id, status) {
+            const s = state.staff.find(x => x.id === id);
+            if (!s) return;
+            const today = getOffsetDate(0);
+            const prevStatus = s.todayStatus;
+            s.todayStatus = status;
+            s.attendanceLog[today] = status;
+            if (status === 'Present' && prevStatus !== 'Present') s.daysPresentThisMonth += 1;
+            else if (status !== 'Present' && prevStatus === 'Present') s.daysPresentThisMonth = Math.max(0, s.daysPresentThisMonth - 1);
+            showToast(`✓ ${s.name} marked ${status} for today (${today}).`);
+            renderAll();
+        }
+
+        function openKioskLeaveModal(id) {
+            const s = state.staff.find(x => x.id === id);
+            if (!s) return;
+            document.getElementById('kiosk-leave-staff-id').value = s.id;
+            document.getElementById('kiosk-leave-staff-name').innerText = `${s.name} (${s.roleTitle})`;
+            openModal('modal-leave-kiosk');
+        }
+
+        function selectLeaveReason(btn, reason) {
+            selectedKioskReason = reason;
+            document.querySelectorAll('.leave-reason-btn').forEach(b => {
+                b.className = 'leave-reason-btn border border-slate-200 p-3 rounded-2xl text-center';
+            });
+            btn.className = 'leave-reason-btn border-2 border-emerald-600 bg-emerald-50 p-3 rounded-2xl text-center';
+        }
+
+        function selectLeaveDay(btn, day) {
+            selectedKioskDay = day;
+            document.querySelectorAll('.leave-day-btn').forEach(b => {
+                b.className = 'leave-day-btn border border-slate-200 py-3 px-2 rounded-2xl text-xs font-bold text-slate-900';
+            });
+            btn.className = 'leave-day-btn border-2 border-emerald-600 bg-emerald-50 py-3 px-2 rounded-2xl text-xs font-bold text-slate-900';
+        }
+
+        function submitKioskLeave() {
+            const staffId = document.getElementById('kiosk-leave-staff-id').value;
+            const s = state.staff.find(x => x.id === staffId);
+            if (!s) return;
+
+            state.leaveRequests.unshift({
+                id: 'LR' + Math.floor(100 + Math.random() * 900),
+                staffId: s.id,
+                staffName: `${s.name} (${s.category})`,
+                reason: selectedKioskReason,
+                day: selectedKioskDay,
+                status: 'Pending'
+            });
+
+            closeAllModals();
+            showToast(`✓ Leave request sent to Admin for approval!`);
+            renderAll();
+        }
+
+        function handleLeaveDecision(leaveId, decision) {
+            const req = state.leaveRequests.find(l => l.id === leaveId);
+            if (!req) return;
+            req.status = decision;
+            if (decision === 'Approved' && req.day.includes('Today')) {
+                const today = getOffsetDate(0);
+                const s = state.staff.find(x => x.id === req.staffId);
+                if (s) {
+                    if (s.todayStatus === 'Present') s.daysPresentThisMonth -= 1;
+                    s.todayStatus = 'Absent';
+                    s.attendanceLog[today] = 'Leave';
+                }
+            }
+            showToast(`Leave request ${decision} for ${req.staffName}`);
+            renderAll();
+        }
+
+        // Monthly Base Grid Calendar + Range Switcher
+        function getStaffAttendanceStats(s) {
+            const entries = Object.entries(s.attendanceLog);
+            let totalPresent = 0, totalAbsent = 0, totalLeave = 0;
+            entries.forEach(([, val]) => {
+                if (val === 'Present') totalPresent++;
+                else if (val === 'Absent') totalAbsent++;
+                else if (val === 'Leave') totalLeave++;
+            });
+
+            const recentEntries = entries.slice(-30);
+            let monthPresent = 0, monthAbsent = 0, monthLeave = 0;
+            recentEntries.forEach(([, val]) => {
+                if (val === 'Present') monthPresent++;
+                else if (val === 'Absent') monthAbsent++;
+                else if (val === 'Leave') monthLeave++;
+            });
+
+            return { totalPresent, totalAbsent, totalLeave, monthPresent, monthAbsent, monthLeave };
+        }
+
+        function openAttendanceCalendar(staffId) {
+            const s = state.staff.find(x => x.id === staffId);
+            if (!s) return;
+            activeCalendarStaffId = staffId;
+
+            const today = getOffsetDate(0);
+            const currentMonthKey = today.slice(0, 7);
+
+            document.getElementById('cal-modal-title').innerText = `${s.name} — Attendance Calendar`;
+            document.getElementById('cal-modal-subtitle').innerText = `Joined on ${s.joiningDate} ${s.employmentStatus === 'Resigned' ? `• Resigned on ${s.resignedDate}` : '• Active Roster'}`;
+
+            document.getElementById('cal-modal-body').innerHTML = `
+                <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="applyCalendarPreset('this_month')" id="cal-btn-this_month" class="cal-preset-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">This Month</button>
+                            <button type="button" onclick="applyCalendarPreset('last_month')" id="cal-btn-last_month" class="cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">Last Month</button>
+                            <button type="button" onclick="applyCalendarPreset('total')" id="cal-btn-total" class="cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">Total (Since Joining)</button>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <label class="text-[11px] font-bold text-slate-500">Jump Month:</label>
+                            <input type="month" id="cal-month-picker" value="${currentMonthKey}" min="${s.joiningDate.slice(0, 7)}" max="${today.slice(0, 7)}" onchange="applyCalendarMonthPicker()" class="px-2.5 py-1 border border-slate-300 rounded-xl text-xs bg-white font-semibold">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end pt-1 border-t border-slate-200/80">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">From Date</label>
+                            <input type="date" id="cal-from-date" min="${s.joiningDate}" max="${today}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">To Date</label>
+                            <input type="date" id="cal-to-date" min="${s.joiningDate}" max="${today}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs bg-white">
+                        </div>
+                        <button type="button" onclick="renderCalendarFilteredView()" class="col-span-2 sm:col-span-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded-xl">
+                            Apply Range
+                        </button>
+                    </div>
+                </div>
+
+                <div id="cal-range-stats" class="grid grid-cols-3 gap-2.5 text-center"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-3">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Present</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Absent</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Leave</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unmarked</span>
+                    </div>
+                    <span id="cal-range-label" class="text-[11px] font-bold text-indigo-700"></span>
+                </div>
+
+                <div id="cal-monthly-grids" class="space-y-5 max-h-80 overflow-y-auto pr-1"></div>
+            `;
+
+            openModal('modal-attendance-calendar');
+            applyCalendarPreset('this_month');
+        }
+
+        function setCalendarPresetButtonStyle(activeKey) {
+            document.querySelectorAll('.cal-preset-btn').forEach(btn => {
+                btn.className = 'cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold';
+            });
+            const activeBtn = document.getElementById(`cal-btn-${activeKey}`);
+            if (activeBtn) {
+                activeBtn.className = 'cal-preset-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs';
+            }
+        }
+
+        function applyCalendarPreset(preset) {
+            const s = state.staff.find(x => x.id === activeCalendarStaffId);
+            if (!s) return;
+
+            const todayStr = getOffsetDate(0);
+            const todayDate = new Date(todayStr + 'T00:00:00');
+            let fromStr = s.joiningDate;
+            let toStr = todayStr;
+
+            if (preset === 'this_month') {
+                const firstOfMonth = new Date(todayDate.getFullYear(), todayDate.getMonth(), 1);
+                const firstStr = firstOfMonth.toISOString().split('T')[0];
+                fromStr = firstStr < s.joiningDate ? s.joiningDate : firstStr;
+                toStr = todayStr;
+                document.getElementById('cal-month-picker').value = todayStr.slice(0, 7);
+            } else if (preset === 'last_month') {
+                const firstPrev = new Date(todayDate.getFullYear(), todayDate.getMonth() - 1, 1);
+                const lastPrev = new Date(todayDate.getFullYear(), todayDate.getMonth(), 0);
+                const firstPrevStr = firstPrev.toISOString().split('T')[0];
+                const lastPrevStr = lastPrev.toISOString().split('T')[0];
+                fromStr = firstPrevStr < s.joiningDate ? s.joiningDate : firstPrevStr;
+                toStr = lastPrevStr < fromStr ? fromStr : lastPrevStr;
+                document.getElementById('cal-month-picker').value = firstPrevStr.slice(0, 7);
+            } else if (preset === 'total') {
+                fromStr = s.joiningDate;
+                toStr = s.employmentStatus === 'Resigned' && s.resignedDate ? s.resignedDate : todayStr;
+            }
+
+            setCalendarPresetButtonStyle(preset);
+            document.getElementById('cal-from-date').value = fromStr;
+            document.getElementById('cal-to-date').value = toStr;
+            renderCalendarFilteredView();
+        }
+
+        function applyCalendarMonthPicker() {
+            const s = state.staff.find(x => x.id === activeCalendarStaffId);
+            const monthVal = document.getElementById('cal-month-picker').value;
+            if (!s || !monthVal) return;
+
+            const [yr, mo] = monthVal.split('-').map(Number);
+            const firstDay = new Date(yr, mo - 1, 1).toISOString().split('T')[0];
+            const lastDayObj = new Date(yr, mo, 0);
+            const todayStr = getOffsetDate(0);
+            let lastDay = lastDayObj.toISOString().split('T')[0];
+            if (lastDay > todayStr) lastDay = todayStr;
+
+            const fromStr = firstDay < s.joiningDate ? s.joiningDate : firstDay;
+            const toStr = lastDay < fromStr ? fromStr : lastDay;
+
+            setCalendarPresetButtonStyle('custom');
+            document.getElementById('cal-from-date').value = fromStr;
+            document.getElementById('cal-to-date').value = toStr;
+            renderCalendarFilteredView();
+        }
+
+        function renderCalendarFilteredView() {
+            const s = state.staff.find(x => x.id === activeCalendarStaffId);
+            if (!s) return;
+
+            let fromStr = document.getElementById('cal-from-date').value || s.joiningDate;
+            let toStr = document.getElementById('cal-to-date').value || getOffsetDate(0);
+            if (fromStr > toStr) [fromStr, toStr] = [toStr, fromStr];
+
+            let presentCount = 0, absentCount = 0, leaveCount = 0;
+            const monthsSet = new Set();
+
+            const cursor = new Date(fromStr + 'T00:00:00');
+            const end = new Date(toStr + 'T00:00:00');
+            while (cursor <= end) {
+                const iso = cursor.toISOString().split('T')[0];
+                monthsSet.add(iso.slice(0, 7));
+                const status = s.attendanceLog[iso];
+                if (status === 'Present') presentCount++;
+                else if (status === 'Absent') absentCount++;
+                else if (status === 'Leave') leaveCount++;
+                cursor.setDate(cursor.getDate() + 1);
+            }
+
+            document.getElementById('cal-range-label').innerText = `${fromStr} → ${toStr}`;
+            document.getElementById('cal-range-stats').innerHTML = `
+                <div class="bg-emerald-50 border border-emerald-200 p-2.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-emerald-700 block">Present</span>
+                    <strong class="text-lg font-extrabold text-emerald-900">${presentCount} Days</strong>
+                </div>
+                <div class="bg-rose-50 border border-rose-200 p-2.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-rose-700 block">Absent</span>
+                    <strong class="text-lg font-extrabold text-rose-900">${absentCount} Days</strong>
+                </div>
+                <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-2xl">
+                    <span class="text-[11px] font-bold text-amber-700 block">Approved Leave</span>
+                    <strong class="text-lg font-extrabold text-amber-900">${leaveCount} Days</strong>
+                </div>
+            `;
+
+            const sortedMonths = Array.from(monthsSet).sort((a, b) => b.localeCompare(a));
+            const weekDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            document.getElementById('cal-monthly-grids').innerHTML = sortedMonths.map(ym => {
+                const [year, month] = ym.split('-').map(Number);
+                const monthDateObj = new Date(year, month - 1, 1);
+                const monthTitle = monthDateObj.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+                const firstWeekday = monthDateObj.getDay();
+                const daysInMonth = new Date(year, month, 0).getDate();
+
+                let cellsHtml = '';
+                for (let blank = 0; blank < firstWeekday; blank++) {
+                    cellsHtml += `<div class="p-1.5 rounded-xl bg-slate-50/40"></div>`;
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dd = String(day).padStart(2, '0');
+                    const mm = String(month).padStart(2, '0');
+                    const iso = `${year}-${mm}-${dd}`;
+                    const inSelectedRange = iso >= fromStr && iso <= toStr;
+                    const status = s.attendanceLog[iso];
+
+                    if (!inSelectedRange) {
+                        cellsHtml += `
+                            <div class="border border-slate-100 bg-slate-50/50 text-slate-300 rounded-xl p-1.5 text-center">
+                                <div class="text-[11px] font-bold">${day}</div>
+                                <div class="text-[9px]">—</div>
+                            </div>
+                        `;
+                    } else {
+                        let cellStyle = 'bg-slate-100 border-slate-300 text-slate-600';
+                        let shortLabel = 'Unmarked';
+                        if (status === 'Present') {
+                            cellStyle = 'bg-emerald-50 border-emerald-300 text-emerald-900';
+                            shortLabel = 'Present';
+                        } else if (status === 'Absent') {
+                            cellStyle = 'bg-rose-50 border-rose-300 text-rose-900';
+                            shortLabel = 'Absent';
+                        } else if (status === 'Leave') {
+                            cellStyle = 'bg-amber-50 border-amber-300 text-amber-900';
+                            shortLabel = 'Leave';
+                        }
+
+                        cellsHtml += `
+                            <div class="border ${cellStyle} rounded-xl p-1.5 text-center">
+                                <div class="text-[11px] font-extrabold">${day}</div>
+                                <div class="text-[9px] font-bold truncate">${shortLabel}</div>
+                            </div>
+                        `;
+                    }
+                }
+
+                return `
+                    <div class="border border-slate-200 rounded-2xl p-3 bg-white shadow-2xs space-y-2">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                            <h4 class="font-extrabold text-xs text-slate-900">${monthTitle}</h4>
+                            <span class="text-[10px] font-semibold text-slate-400">Monthly Sheet</span>
+                        </div>
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-extrabold text-slate-400">
+                            ${weekDays.map(w => `<div>${w}</div>`).join('')}
+                        </div>
+                        <div class="grid grid-cols-7 gap-1">
+                            ${cellsHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openEditSalaryModal(staffId) {
+            const s = state.staff.find(x => x.id === staffId);
+            if (!s) return;
+            document.getElementById('sal-staff-id').value = s.id;
+            document.getElementById('sal-staff-name').innerText = `${s.name} (${s.category})`;
+            document.getElementById('sal-base').value = s.baseSalary;
+            document.getElementById('sal-bonus').value = s.bonus || 0;
+            document.getElementById('sal-deduction').value = s.deduction || 0;
+            openModal('modal-edit-salary');
+        }
+
+        function saveSalaryConfig(e) {
+            e.preventDefault();
+            const id = document.getElementById('sal-staff-id').value;
+            const s = state.staff.find(x => x.id === id);
+            if (!s) return;
+            s.baseSalary = Number(document.getElementById('sal-base').value);
+            s.bonus = Number(document.getElementById('sal-bonus').value);
+            s.deduction = Number(document.getElementById('sal-deduction').value);
+            closeAllModals();
+            showToast(`Updated salary structure for ${s.name}!`);
+            renderAll();
+        }
+
+        function openSalarySlip(staffId) {
+            const s = state.staff.find(x => x.id === staffId);
+            if (!s) return;
+            const pay = calculatePayrollForStaff(s);
+            const today = getOffsetDate(0);
+
+            document.getElementById('salary-slip-printable').innerHTML = `
+                <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                    <div>
+                        <h4 class="font-extrabold text-lg text-slate-900">GymPulse Fitness Studio</h4>
+                        <p class="text-[11px] text-slate-500">Official Monthly Salary & Attendance Slip</p>
+                    </div>
+                    <div class="text-right text-[11px] text-slate-500">
+                        <p>Generated: <strong>${today}</strong></p>
+                        <p>Status: <strong>${s.employmentStatus}</strong></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl">
+                    <div><span class="text-slate-400">Employee Name:</span> <strong>${s.name}</strong></div>
+                    <div><span class="text-slate-400">Role / Category:</span> <strong>${s.roleTitle}</strong></div>
+                    <div><span class="text-slate-400">Date of Joining:</span> <strong>${s.joiningDate}</strong></div>
+                    <div><span class="text-slate-400">Payable Days:</span> <strong>${pay.payableDays} / 30 Days</strong></div>
+                </div>
+
+                <table class="w-full text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-left text-slate-500">
+                            <th class="py-2">Earnings / Deductions</th>
+                            <th class="py-2 text-right">Amount (₹)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="py-2">Monthly Base Salary</td>
+                            <td class="py-2 text-right font-semibold">₹${s.baseSalary.toLocaleString('en-IN')}</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2">Attendance Adjusted Base (${pay.payableDays} payable days)</td>
+                            <td class="py-2 text-right font-semibold">₹${pay.earnedBase.toLocaleString('en-IN')}</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 text-emerald-700">Performance Bonus / Incentive</td>
+                            <td class="py-2 text-right font-semibold text-emerald-700">+ ₹${pay.bonus.toLocaleString('en-IN')}</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2 text-rose-700">Advance / Unpaid Absence Deduction</td>
+                            <td class="py-2 text-right font-semibold text-rose-700">- ₹${pay.deduction.toLocaleString('en-IN')}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="border-t-2 border-slate-300 font-extrabold text-sm">
+                            <td class="pt-3">Net Payable Salary</td>
+                            <td class="pt-3 text-right text-emerald-700">₹${pay.netPayable.toLocaleString('en-IN')}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="pt-4 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-100">
+                    <span>Present: ${pay.monthPresent}d | Absent: ${pay.monthAbsent}d | Leave: ${pay.monthLeave}d</span>
+                    <span>Authorized Gym Admin Signature</span>
+                </div>
+            `;
+
+            openModal('modal-salary-slip');
+        }
+
+        function downloadSalaryPDF() {
+            const slipContent = document.getElementById('salary-slip-printable').innerHTML;
+            const printWin = window.open('', '_blank', 'width=800,height=650');
+            if (!printWin) {
+                showToast('Please allow pop-ups to export the PDF Salary Slip.', 'warning');
+                return;
+            }
+            printWin.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Salary_Slip_PDF</title>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                </head>
+                <body class="p-8 bg-white text-slate-900">
+                    <div class="max-w-xl mx-auto border border-slate-300 rounded-2xl p-6 space-y-4">
+                        ${slipContent}
+                    </div>
+                    <script>
+                        setTimeout(() => { window.print(); }, 400);
+                    <\/script>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+            showToast('Opening print-to-PDF dialog for Salary Slip!');
+        }
+
+        function sendWhatsAppReminder(name, phone, due, expiry) {
+            const msg = due > 0
+                ? `Hi ${name}, friendly reminder from GymPulse: Balance fee of ₹${due} is pending & plan expires on ${expiry}.`
+                : `Hi ${name}, your gym membership expires on ${expiry}. Renew today to keep your streak going!`;
+            showToast(`📲 WhatsApp ready for ${name}: "${msg}"`);
+        }
+
+        function sendWhatsAppLead(name, phone) {
+            showToast(`📲 WhatsApp sent to ${name} (${phone}): "Hi ${name}, thanks for visiting our gym! Come in for your free trial session."`);
+        }
+    </script>
+</body>
+</html>
