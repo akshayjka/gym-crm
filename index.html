@@ -3,12 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GymPulse SaaS | Zero-Friction CRM for Indian Gyms & Fitness Studios</title>
-    <!-- Tailwind CSS -->
+    <title>GymPulse | Zero-Friction CRM & Fee Collection for Single-Branch Gyms</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         body {
@@ -33,6 +30,13 @@
         .tap-card:active {
             transform: scale(0.98);
         }
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.75; transform: scale(1.04); }
+        }
+        .live-badge-pulse {
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-950">
@@ -41,11 +45,11 @@
     <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-96 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- ===================================================================== -->
-    <!-- PART A: SAAS MARKETING LANDING PAGE (VISIBLE BY DEFAULT)              -->
+    <!-- PART A: FOCUSED BEACHHEAD SAAS LANDING PAGE                         -->
     <!-- ===================================================================== -->
     <div id="saas-landing-page">
 
-        <!-- Sticky SaaS Top Navbar -->
+        <!-- Sticky Navbar -->
         <header class="bg-slate-950/95 backdrop-blur-md text-white sticky top-0 z-50 border-b border-slate-800">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
                 <a href="#" class="flex items-center gap-2.5">
@@ -53,114 +57,141 @@
                         <i data-lucide="dumbbell" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <span class="font-extrabold text-lg tracking-tight">GymPulse <span class="text-emerald-400">SaaS</span></span>
-                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-emerald-300 px-2 py-0.5 rounded-full ml-2">Built for India</span>
+                        <span class="font-extrabold text-lg tracking-tight">GymPulse</span>
+                        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-emerald-300 px-2 py-0.5 rounded-full ml-2">Single-Branch Gyms · 100–300 Members</span>
                     </div>
                 </a>
 
                 <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
-                    <a href="#features" class="hover:text-white transition">Features</a>
+                    <a href="#features" class="hover:text-white transition">What It Solves</a>
                     <a href="#live-demo-section" class="hover:text-emerald-400 transition flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Interactive Demo
                     </a>
-                    <a href="#market-comparison" class="hover:text-white transition">Market Comparison</a>
-                    <a href="#pricing" class="hover:text-white transition">Pricing (₹)</a>
-                    <a href="#enquiry-section" class="hover:text-emerald-400 transition">Enquire Now</a>
+                    <a href="#pricing" class="hover:text-white transition">Pricing & Setup</a>
                 </nav>
 
                 <div class="flex items-center gap-2.5">
                     <a href="#enquiry-section" class="hidden sm:inline-flex bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
                         Book Demo
                     </a>
-                    <button onclick="launchFullDemo('admin', '1234')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5">
+                    <button onclick="openSandboxGate('admin', '1234', 'dashboard')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
                         <i data-lucide="play-circle" class="w-4 h-4"></i> Try Live CRM
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- 1. HERO SECTION -->
-        <section class="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 relative overflow-hidden">
+        <!-- 1. HERO SECTION (With Interactive Live Floor Simulator in Left Column) -->
+        <section class="bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white pt-14 pb-20 sm:pt-20 sm:pb-24 px-4 sm:px-6 relative overflow-hidden">
             <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Column: Headline + Interactive Live Floor Pulse Widget -->
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
-                        <span>🇮🇳 India's #1 Zero-Friction Fitness Studio & Gym CRM</span>
+                    <div class="inline-flex flex-wrap items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 live-badge-pulse"></span>
+                        <span>Built for single-branch gyms (100–300 members) · Mysuru & Hubballi</span>
                     </div>
                     <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
-                        Run Your Gym on Autopilot—From <span class="text-emerald-400">Walk-in Leads</span> to <span class="text-amber-400">Cleaner Attendance</span>.
+                        Collect Pending Fees on <span class="text-emerald-400">WhatsApp UPI</span>, Stop Trial Ghosting & Keep <span class="text-amber-400">Renewals</span> On Time.
                     </h1>
                     <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                        Most Indian gym software fails because trainers hate complex timesheets and housekeeping workers can't write formal leave emails. <strong>GymPulse SaaS</strong> combines 1-tap attendance, auto-freeze expiry math, WhatsApp fee reminders, and instant PDF salary slips in one mobile-first platform.
+                        Built for single-branch gym owners tired of chasing ₹1,500 dues for three weeks. Trainers mark attendance in 1 tap, housekeeping staff request leave with picture icons, and plan freezes auto-extend expiry dates without register headaches.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                        <button onclick="launchFullDemo('admin', '1234')" class="tap-card bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-5 h-5"></i> Launch Interactive CRM Demo
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <button onclick="openSandboxGate('admin', '1234', 'dashboard')" class="tap-card bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base px-6 py-4 rounded-2xl shadow-xl flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="play" class="w-5 h-5"></i> Start 14-Day Sandbox Trial
                         </button>
-                        <a href="#pricing" class="tap-card bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-2xl flex items-center gap-2">
-                            View Indian Pricing <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        <a href="#enquiry-section" class="tap-card bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm sm:text-base px-6 py-4 rounded-2xl flex items-center gap-2">
+                            Request Setup / Demo <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800 max-w-lg text-xs sm:text-sm">
-                        <div>
-                            <strong class="text-white text-lg sm:text-xl font-extrabold block">₹999/mo</strong>
-                            <span class="text-slate-400">Starts at (Zero Setup Fee)</span>
+                    <!-- Interactive Live Gym Floor Mini-Preview (Fills left space cleanly) -->
+                    <div class="bg-slate-800/70 border border-slate-700/90 rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3.5 max-w-2xl">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Interactive Floor Preview</span>
+                            </div>
+                            <span id="hero-sim-status" class="text-[11px] font-semibold text-slate-300 bg-slate-900/90 px-2.5 py-1 rounded-full border border-slate-700">
+                                Tap an action below to test
+                            </span>
                         </div>
-                        <div>
-                            <strong class="text-emerald-400 text-lg sm:text-xl font-extrabold block">3 Roles</strong>
-                            <span class="text-slate-400">Admin, Trainer & Worker</span>
-                        </div>
-                        <div>
-                            <strong class="text-amber-400 text-lg sm:text-xl font-extrabold block">30 Secs</strong>
-                            <span class="text-slate-400">Member & Lead Onboarding</span>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" onclick="triggerHeroAction('upi')" id="hero-card-upi" class="tap-card bg-slate-900/90 hover:bg-slate-900 border border-slate-700 hover:border-emerald-400 p-3.5 rounded-2xl text-left transition cursor-pointer">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-lg">💸</span>
+                                    <span id="hero-upi-pill" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300">₹1,500 Due</span>
+                                </div>
+                                <p class="text-xs font-extrabold text-white">Priya Nair</p>
+                                <p id="hero-upi-sub" class="text-[11px] text-emerald-400 font-semibold mt-0.5">Tap to send UPI link →</p>
+                            </button>
+
+                            <button type="button" onclick="triggerHeroAction('freeze')" id="hero-card-freeze" class="tap-card bg-slate-900/90 hover:bg-slate-900 border border-slate-700 hover:border-sky-400 p-3.5 rounded-2xl text-left transition cursor-pointer">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-lg">❄️</span>
+                                    <span id="hero-freeze-pill" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Active Plan</span>
+                                </div>
+                                <p class="text-xs font-extrabold text-white">Rohan Kulkarni</p>
+                                <p id="hero-freeze-sub" class="text-[11px] text-sky-300 font-semibold mt-0.5">Tap to 1-click freeze →</p>
+                            </button>
+
+                            <button type="button" onclick="triggerHeroAction('attendance')" id="hero-card-att" class="tap-card bg-slate-900/90 hover:bg-slate-900 border border-slate-700 hover:border-amber-400 p-3.5 rounded-2xl text-left transition cursor-pointer">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-lg">👍</span>
+                                    <span id="hero-att-pill" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Shift Check-In</span>
+                                </div>
+                                <p class="text-xs font-extrabold text-white">Raju (Cleaner)</p>
+                                <p id="hero-att-sub" class="text-[11px] text-amber-300 font-semibold mt-0.5">Tap Present in 1 tap →</p>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Side: Interactive Role Launcher Card -->
+                <!-- Right Column: Lead-Captured Sandbox Role Launcher -->
                 <div class="lg:col-span-5">
                     <div class="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
                         <div class="flex items-center justify-between border-b border-slate-700 pb-4">
                             <div>
-                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Live Sandbox Access</span>
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">14-Day Trial Sandbox</span>
                                 <h2 class="text-lg font-extrabold text-white mt-0.5">Test Any Role in 1 Click</h2>
                             </div>
-                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-full">No Signup Needed</span>
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-full">WhatsApp Pass</span>
                         </div>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            Click any role below to open the live working CRM pre-loaded with realistic Indian gym data, editable members, attendance calendars, and downloadable PDF pay slips:
+                            Enter your WhatsApp number once to unlock the sandbox (so we can send setup tips if you need help), then test Admin fee collection, Trainer attendance, or Cleaner leave:
                         </p>
 
                         <div class="space-y-3">
-                            <button onclick="launchFullDemo('admin', '1234')" class="w-full tap-card bg-white hover:bg-indigo-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition">
+                            <button onclick="openSandboxGate('admin', '1234', 'dashboard')" class="w-full tap-card bg-white hover:bg-indigo-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition cursor-pointer">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold">🛡️</div>
                                     <div>
                                         <span class="font-extrabold text-sm block">1. Gym Owner / Admin Portal</span>
-                                        <span class="text-[11px] text-slate-500">Revenue, Freeze Plans, Leads, Payroll & Approvals</span>
+                                        <span class="text-[11px] text-slate-500">Collect Dues, Freeze Plans, Leads & Renewals</span>
                                     </div>
                                 </div>
                                 <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-lg">Open →</span>
                             </button>
 
-                            <button onclick="launchFullDemo('pooja', '1111')" class="w-full tap-card bg-white hover:bg-purple-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition">
+                            <button onclick="openSandboxGate('pooja', '1111', 'dashboard')" class="w-full tap-card bg-white hover:bg-purple-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition cursor-pointer">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-extrabold">💪</div>
                                     <div>
                                         <span class="font-extrabold text-sm block">2. Fitness Trainer Portal</span>
-                                        <span class="text-[11px] text-slate-500">Today's Attendance Prompt, Assigned Clients & Pay Slip</span>
+                                        <span class="text-[11px] text-slate-500">1-Tap Attendance Prompt & Assigned Members</span>
                                     </div>
                                 </div>
                                 <span class="text-xs font-bold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-lg">Open →</span>
                             </button>
 
-                            <button onclick="launchFullDemo('raju', '2222')" class="w-full tap-card bg-white hover:bg-emerald-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition">
+                            <button onclick="openSandboxGate('raju', '2222', 'dashboard')" class="w-full tap-card bg-white hover:bg-emerald-50 text-slate-900 p-4 rounded-2xl flex items-center justify-between text-left shadow-md transition cursor-pointer">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-extrabold">🧹</div>
                                     <div>
                                         <span class="font-extrabold text-sm block">3. Sweeper / Support Worker Portal</span>
-                                        <span class="text-[11px] text-slate-500">Zero-Typing Present/Absent Buttons & Picture Leave</span>
+                                        <span class="text-[11px] text-slate-500">Zero-Typing Present/Absent & Picture Leave</span>
                                     </div>
                                 </div>
                                 <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg">Open →</span>
@@ -171,137 +202,118 @@
             </div>
         </section>
 
-        <!-- 2. CORE FEATURES BUILT FOR INDIAN FITNESS STUDIOS -->
+        <!-- 2. CORE FEATURES: COLLECTION FIRST, ZERO-FRICTION FLOOR OPERATIONS -->
         <section id="features" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-12">
             <div class="text-center max-w-3xl mx-auto space-y-3">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Complete Studio Operating System</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Everything Needed to Run a Profitable Fitness Studio</h2>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Built Around Real Gym Bottlenecks</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Collect Money Faster & Stop Daily Floor Friction</h2>
                 <p class="text-sm sm:text-base text-slate-600">
-                    Designed using Inverse UX Principles—eliminating every bottleneck that causes gym owners and staff to abandon traditional ERP tools.
+                    Knowing who owes ₹1,500 is half the job—collecting it without chasing members for three weeks, while keeping trainers and cleaners on zero-typing mobile flows, is the rest.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                        <i data-lucide="indian-rupee" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">WhatsApp UPI Pay Links & Renewal Nudges</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Send pending balance & renewal reminders on WhatsApp with instant UPI / payment link details so members pay before their plan lapses instead of leaving you to chase dues.
+                    </p>
+                </div>
+
                 <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
                     <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
                         <i data-lucide="snowflake" class="w-6 h-6"></i>
                     </div>
                     <h3 class="font-extrabold text-lg text-slate-900">1-Click Plan Freeze & Auto-Extend</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Members travelling home or recovering from injury? Freeze their plan in 1 tap. When they return, unfreezing automatically extends their expiry date by the exact frozen days.
+                        Members travelling home or taking a break? Freeze in 1 tap. Unfreezing automatically adds the exact frozen days onto their expiry date—no manual calendar math.
                     </p>
                 </div>
 
                 <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                        <i data-lucide="hand-metal" class="w-6 h-6"></i>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-extrabold text-lg text-slate-900">Zero-Typing Staff & Cleaner Kiosk</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Trial-to-Member Follow-Up Pipeline</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Sweepers, cleaners, and floor trainers mark Present/Absent in one tap and request time off using picture icons (Sick, Home Work, Urgent)—no formal emails or complex forms.
-                    </p>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                        <i data-lucide="calendar-days" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-extrabold text-lg text-slate-900">Monthly Grid Attendance Calendar</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Admins, trainers, and workers can inspect Sun–Sat monthly attendance grids from the exact date of joining, filter by This Month, Last Month, or any custom date range.
-                    </p>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center">
-                        <i data-lucide="file-down" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-extrabold text-lg text-slate-900">Real-Time Payroll & PDF Pay Slips</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Automatically calculates payable salary from monthly attendance logs (with configurable paid leaves, incentives, and advances) and generates downloadable PDF salary slips.
-                    </p>
-                </div>
-
-                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                        <i data-lucide="message-circle" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-extrabold text-lg text-slate-900">Walk-in Leads & WhatsApp Follow-ups</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Capture walk-in enquiries in 10 seconds, tag Hot/Warm/Free Trial leads, send instant WhatsApp follow-ups, and convert leads into active members with one click.
+                        Log walk-ins and free trials in 10 seconds, send structured WhatsApp follow-ups so trial visitors don't ghost, and convert into paid plans in one click.
                     </p>
                 </div>
 
                 <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
                     <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                        <i data-lucide="hand-metal" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Zero-Typing Trainer & Cleaner Kiosk</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Trainers and housekeeping workers tap Present/Absent in 1 tap and submit leave via picture icons (Sick, Home Work, Urgent)—no formal emails or spreadsheets.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                        <i data-lucide="calendar-days" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-extrabold text-lg text-slate-900">Monthly Attendance Grid & Pay Slips</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Track monthly attendance from joining date and generate clean salary calculation sheets & PDF pay slips once daily attendance is in place.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-200 text-slate-800 flex items-center justify-center">
                         <i data-lucide="archive" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-extrabold text-lg text-slate-900">Resigned Staff & Old Member Vault</h3>
+                    <h3 class="font-extrabold text-lg text-slate-900">Clean Offboarding & Member Archive</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Offboard resigned trainers cleanly—revoking login access immediately while preserving historical attendance and final settlement slips. Archive expired members without losing audit data.
+                        Revoke resigned trainer logins immediately while keeping historical attendance intact, and archive expired members cleanly without cluttering your active floor list.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- 3. EMBEDDED LIVE INTERACTIVE CRM DEMO PREVIEW SECTION -->
+        <!-- 3. INTERACTIVE SANDBOX PREVIEW -->
         <section id="live-demo-section" class="py-14 px-4 sm:px-6 bg-slate-900 text-white">
             <div class="max-w-7xl mx-auto space-y-8">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div>
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Interactive Live Sandbox</span>
-                        <h2 class="text-2xl sm:text-4xl font-black mt-1">Experience the CRM Live Right Now</h2>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Interactive Sandbox</span>
+                        <h2 class="text-2xl sm:text-4xl font-black mt-1">Test Fee Collection, Freeze & Attendance Live</h2>
                         <p class="text-sm text-slate-300 mt-1 max-w-2xl">
-                            Switch roles below or launch the full-screen workspace to add members, freeze plans, mark worker attendance, and download PDF salary slips.
+                            Jump directly into a specific workflow below (after quick WhatsApp verification) to see how dues collection, plan freeze, and staff attendance work.
                         </p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="launchFullDemo('admin', '1234')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">Admin View (admin / 1234)</button>
-                        <button onclick="launchFullDemo('pooja', '1111')" class="bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">Trainer View (pooja / 1111)</button>
-                        <button onclick="launchFullDemo('raju', '2222')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2.5 rounded-xl">Worker View (raju / 2222)</button>
-                    </div>
                 </div>
 
-                <!-- Interactive Quick-Try Sandbox Preview Box -->
                 <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-7 shadow-2xl border border-slate-700 space-y-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-                        <div class="flex items-center gap-2">
-                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
-                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                            <span class="text-xs font-bold text-slate-500 ml-2">app.gympulse.in/live-sandbox</span>
-                        </div>
-                        <button onclick="launchFullDemo('admin', '1234')" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5">
-                            <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Open Full-Screen Interactive CRM
-                        </button>
-                    </div>
-
-                    <!-- Mini Interactive Preview Controls -->
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-                            <span class="text-[11px] font-extrabold uppercase text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded-full">Admin Module</span>
-                            <h3 class="font-extrabold text-base text-slate-900">Members, Dues & Plan Freeze</h3>
-                            <p class="text-xs text-slate-600">Test adding a new gym member, collecting pending ₹1,500 dues, or freezing a plan with auto-expiry calculation.</p>
-                            <button onclick="launchFullDemo('admin', '1234', 'members')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 rounded-xl">
-                                Launch Members & Freeze Module →
+                            <span class="text-[11px] font-extrabold uppercase text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Collections & Renewals</span>
+                            <h3 class="font-extrabold text-base text-slate-900">Pending Dues, UPI Link & Freeze</h3>
+                            <p class="text-xs text-slate-600">Send WhatsApp UPI payment reminders for pending balances, collect dues, or freeze a member's plan with auto-extension.</p>
+                            <button onclick="openSandboxGate('admin', '1234', 'members')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                                Open Members & Fee Collection →
                             </button>
                         </div>
 
                         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-                            <span class="text-[11px] font-extrabold uppercase text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">Staff & Cleaner Module</span>
-                            <h3 class="font-extrabold text-base text-slate-900">1-Tap Attendance & Monthly Grid</h3>
-                            <p class="text-xs text-slate-600">Log in as Raju (Sweeper) or Pooja (Trainer) to see the unmarked attendance prompt and Sun–Sat monthly calendar.</p>
-                            <button onclick="launchFullDemo('raju', '2222')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 rounded-xl">
-                                Launch Worker Kiosk & Calendar →
+                            <span class="text-[11px] font-extrabold uppercase text-indigo-800 bg-indigo-100 px-2.5 py-0.5 rounded-full">Trial Conversion</span>
+                            <h3 class="font-extrabold text-base text-slate-900">Walk-in & Trial Follow-Ups</h3>
+                            <p class="text-xs text-slate-600">Capture trial visitors fast, send structured WhatsApp follow-ups so trials don't ghost, and convert into active plans.</p>
+                            <button onclick="openSandboxGate('admin', '1234', 'leads')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">
+                                Open Walk-in & Trial Pipeline →
                             </button>
                         </div>
 
                         <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-                            <span class="text-[11px] font-extrabold uppercase text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Payroll & Compliance</span>
-                            <h3 class="font-extrabold text-base text-slate-900">Auto-Salary & PDF Pay Slips</h3>
-                            <p class="text-xs text-slate-600">Inspect real-time pro-rata salary calculation based on present/absent days and generate a printable PDF salary slip.</p>
-                            <button onclick="launchFullDemo('admin', '1234', 'payroll')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl">
-                                Launch Salary & PDF Slip Engine →
+                            <span class="text-[11px] font-extrabold uppercase text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full">Zero-Typing Staff Kiosk</span>
+                            <h3 class="font-extrabold text-base text-slate-900">1-Tap Attendance & Picture Leave</h3>
+                            <p class="text-xs text-slate-600">Open Raju's worker portal to mark Present/Absent in 1 tap or request leave using picture icons without typing.</p>
+                            <button onclick="openSandboxGate('raju', '2222', 'dashboard')" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl cursor-pointer">
+                                Open Cleaner / Worker Kiosk →
                             </button>
                         </div>
                     </div>
@@ -309,203 +321,125 @@
             </div>
         </section>
 
-        <!-- 4. INDIAN FITNESS CRM MARKET COMPARISON -->
-        <section id="market-comparison" class="py-16 sm:py-24 px-4 sm:px-6 max-w-7xl mx-auto space-y-10">
-            <div class="text-center max-w-3xl mx-auto space-y-3">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Indian Market Benchmark</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900">How Indian Gym CRMs Price & Compare</h2>
-                <p class="text-sm sm:text-base text-slate-600">
-                    Traditional enterprise gym software in India charges heavy upfront setup fees (₹10,000–₹25,000) and annual lock-ins, while lightweight apps lack staff payroll and cleaner-friendly attendance. Here is the transparent comparison:
-                </p>
-            </div>
-
-            <div class="overflow-x-auto bg-white rounded-3xl border border-slate-200 shadow-sm">
-                <table class="w-full text-left border-collapse min-w-[760px]">
-                    <thead>
-                        <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                            <th class="p-4 sm:p-5 font-extrabold">Capability / Pricing Factor</th>
-                            <th class="p-4 sm:p-5 font-black text-emerald-700 bg-emerald-50/70 border-x border-emerald-200">GymPulse SaaS (Ours)</th>
-                            <th class="p-4 sm:p-5 font-bold">Enterprise Indian Players<br><span class="text-[10px] font-normal normal-case text-slate-400">(e.g., FitnessForce, MioSalon)</span></th>
-                            <th class="p-4 sm:p-5 font-bold">Basic Mobile Gym Apps<br><span class="text-[10px] font-normal normal-case text-slate-400">(e.g., OkFit, GymOwl, Registers)</span></th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
-                        <tr>
-                            <td class="p-4 sm:p-5 font-bold text-slate-900">Monthly SaaS Subscription</td>
-                            <td class="p-4 sm:p-5 font-extrabold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">₹999 – ₹1,999 / month</td>
-                            <td class="p-4 sm:p-5 text-slate-600">₹2,500 – ₹5,500 / month (Billed Annually)</td>
-                            <td class="p-4 sm:p-5 text-slate-600">₹799 – ₹1,499 / month</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-bold text-slate-900">Upfront Setup & Training Fee</td>
-                            <td class="p-4 sm:p-5 font-extrabold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">₹0 (Zero Setup Fee)</td>
-                            <td class="p-4 sm:p-5 text-rose-600 font-semibold">₹10,000 – ₹25,000 one-time</td>
-                            <td class="p-4 sm:p-5 text-slate-600">₹0 – ₹3,000</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-bold text-slate-900">Sweeper / Cleaner Zero-Typing Portal</td>
-                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Built-in Picture Leave & 1-Tap Duty</td>
-                            <td class="p-4 sm:p-5 text-slate-500">✕ Complex biometric/ERP forms</td>
-                            <td class="p-4 sm:p-5 text-slate-500">✕ Owner-only login</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-bold text-slate-900">Auto-Salary Calculation + PDF Slip</td>
-                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Live Attendance-Linked Payroll + PDF</td>
-                            <td class="p-4 sm:p-5 text-slate-600">Paid HR Add-on Extra</td>
-                            <td class="p-4 sm:p-5 text-slate-500">✕ Manual Excel calculation</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-bold text-slate-900">1-Click Membership Freeze + Auto-Extend</td>
-                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Automatic Day-Counter Math</td>
-                            <td class="p-4 sm:p-5 text-slate-600">✓ Available (Multi-step approval)</td>
-                            <td class="p-4 sm:p-5 text-slate-500">Manual date editing</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 sm:p-5 font-bold text-slate-900">Resigned Staff & Old Member Archiving</td>
-                            <td class="p-4 sm:p-5 font-bold text-emerald-700 bg-emerald-50/40 border-x border-emerald-200">✓ Instant Login Revoke + Audit Vault</td>
-                            <td class="p-4 sm:p-5 text-slate-600">✓ Available</td>
-                            <td class="p-4 sm:p-5 text-slate-500">Deletes historical records</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 5. TRANSPARENT INDIAN SAAS PRICING SECTION -->
+        <!-- 4. SUSTAINABLE PRICING FOR SINGLE-BRANCH GYMS -->
         <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 bg-slate-100 border-y border-slate-200">
             <div class="max-w-7xl mx-auto space-y-12">
                 <div class="text-center max-w-2xl mx-auto space-y-4">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Simple, Predictable Pricing</span>
-                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Plans Built for Every Stage of Your Fitness Business</h2>
-                    <p class="text-sm text-slate-600">No hidden biometric hardware lock-ins. Start with a 14-day free trial and upgrade anytime.</p>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Transparent & Sustainable Pricing</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-slate-900">Plans for Single-Branch Gyms (100–300 Members)</h2>
+                    <p class="text-sm text-slate-600">
+                        Optional one-time assisted Excel/register migration & on-site/call setup ensures your data is imported cleanly.
+                    </p>
 
-                    <!-- Monthly / Annual Billing Toggle -->
                     <div class="inline-flex items-center bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
-                        <button type="button" id="bill-monthly-btn" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">Monthly Billing</button>
-                        <button type="button" id="bill-annual-btn" onclick="setBillingCycle('annual')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">Annual (Save 20%)</button>
+                        <button type="button" id="bill-monthly-btn" onclick="setBillingCycle('monthly')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition cursor-pointer">Monthly Billing</button>
+                        <button type="button" id="bill-annual-btn" onclick="setBillingCycle('annual')" class="px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer">Annual (Save 20%)</button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                    <!-- Tier 1: Starter Studio -->
+                    <!-- Core Single-Branch -->
                     <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm flex flex-col justify-between space-y-6">
                         <div class="space-y-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Starter Studio</span>
-                            <h3 class="text-xl font-extrabold text-slate-900">Boutique Yoga, CrossFit & Small Gyms</h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Core Gym (Up to 200 Members)</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">Dues Collection, Renewals & Freeze</h3>
                             <div class="flex items-baseline gap-1">
-                                <span id="price-starter" class="text-4xl font-black text-slate-900">₹999</span>
-                                <span class="text-xs font-semibold text-slate-500">/ month + GST</span>
+                                <span id="price-starter" class="text-4xl font-black text-slate-900">₹1,299</span>
+                                <span class="text-xs font-semibold text-slate-500">/ mo + GST</span>
                             </div>
-                            <p class="text-xs text-slate-500">Ideal for single-trainer studios up to 150 active members.</p>
+                            <p class="text-xs text-slate-500">Optional one-time data import & setup: ₹999 (or self-import free).</p>
                             <ul class="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-slate-700 font-medium">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Up to 150 Active Members</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Walk-in Lead Capture & WhatsApp Alerts</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> 1-Click Membership Freeze & Auto-Extend</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Pending Fee Balance Tracker</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Old Customer Archive Vault</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Up to 200 Active Members + Archive</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> WhatsApp UPI Fee & Renewal Reminders</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> Walk-in & Trial Follow-Up Tracker</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600"></i> 1-Click Plan Freeze & Auto-Extend</li>
                             </ul>
                         </div>
-                        <button onclick="openTrialSignup('Starter Studio')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl text-sm transition">
-                            Start 14-Day Free Trial
+                        <button onclick="selectPlanAndScroll('Core Gym (₹1,299/mo)')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-2xl text-sm transition cursor-pointer">
+                            Request Demo / Setup
                         </button>
                     </div>
 
-                    <!-- Tier 2: Growth Gym (Most Popular) -->
+                    <!-- Complete Floor & Staff -->
                     <div class="bg-slate-900 text-white rounded-3xl border-2 border-emerald-500 p-7 shadow-xl flex flex-col justify-between space-y-6 relative">
-                        <span class="absolute -top-3.5 right-6 bg-emerald-500 text-slate-950 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">Most Popular in India</span>
+                        <span class="absolute -top-3.5 right-6 bg-emerald-500 text-slate-950 text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">Best for 100–300 Members</span>
                         <div class="space-y-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Growth Gym</span>
-                            <h3 class="text-xl font-extrabold text-white">Full-Service Commercial Gyms</h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Complete Single-Branch</span>
+                            <h3 class="text-xl font-extrabold text-white">Collections + Trainer & Cleaner Kiosk</h3>
                             <div class="flex items-baseline gap-1">
-                                <span id="price-growth" class="text-4xl font-black text-white">₹1,999</span>
-                                <span class="text-xs font-semibold text-slate-400">/ month + GST</span>
+                                <span id="price-growth" class="text-4xl font-black text-white">₹2,199</span>
+                                <span class="text-xs font-semibold text-slate-400">/ mo + GST</span>
                             </div>
-                            <p class="text-xs text-slate-300">Complete role-based operations for owners, trainers & support staff.</p>
+                            <p class="text-xs text-slate-300">Optional assisted Excel migration & staff walkthrough: ₹1,499 one-time.</p>
                             <ul class="space-y-2.5 pt-4 border-t border-slate-800 text-xs text-slate-200 font-medium">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> <strong>Unlimited</strong> Active & Archived Members</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Everything in Core Gym (Up to 300 Members)</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Separate Admin, Trainer & Cleaner Logins</li>
                                 <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Zero-Typing Picture Leave & 1-Tap Attendance</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Monthly Sun–Sat Calendar (From Joining Date)</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Real-Time Payroll + Downloadable PDF Pay Slips</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Resigned Staff Offboarding & Audit History</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Attendance-Linked Pay Slips & PDF Export</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400"></i> Resigned Staff Offboarding & Audit Log</li>
                             </ul>
                         </div>
-                        <button onclick="openTrialSignup('Growth Gym')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg transition">
-                            Start Free Trial (Growth Plan)
+                        <button onclick="selectPlanAndScroll('Complete Single-Branch (₹2,199/mo)')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 rounded-2xl text-sm shadow-lg transition cursor-pointer">
+                            Book Walkthrough & Setup
                         </button>
                     </div>
 
-                    <!-- Tier 3: Multi-Branch Pro -->
+                    <!-- Assisted Pilot / Custom Setup -->
                     <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm flex flex-col justify-between space-y-6">
                         <div class="space-y-4">
-                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Multi-Branch Pro</span>
-                            <h3 class="text-xl font-extrabold text-slate-900">Fitness Chains & Franchises</h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">High-Touch Onboarding</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">Done-With-You Migration & Priority Support</h3>
                             <div class="flex items-baseline gap-1">
-                                <span id="price-pro" class="text-4xl font-black text-slate-900">₹3,999</span>
-                                <span class="text-xs font-semibold text-slate-500">/ month + GST</span>
+                                <span id="price-pro" class="text-4xl font-black text-slate-900">₹3,499</span>
+                                <span class="text-xs font-semibold text-slate-500">/ mo + GST</span>
                             </div>
-                            <p class="text-xs text-slate-500">Centralized control across 2 to 10+ gym branches.</p>
+                            <p class="text-xs text-slate-500">Includes full register/Excel cleanup, staff onboarding, and priority WhatsApp support.</p>
                             <ul class="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-slate-700 font-medium">
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Everything in Growth Gym</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Multi-Branch Revenue & Staff Rollup</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Custom Domain & White-Label Gym Branding</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> GST Tax Invoice & Tally Export</li>
-                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Dedicated WhatsApp Account Manager</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Everything in Complete Single-Branch</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Full Excel / Register Data Migration</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Live Trainer & Housekeeping Setup Session</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-indigo-600"></i> Priority WhatsApp Support Desk</li>
                             </ul>
                         </div>
-                        <button onclick="openTrialSignup('Multi-Branch Pro')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl text-sm transition">
-                            Book Franchise Demo
+                        <button onclick="selectPlanAndScroll('High-Touch Onboarding (₹3,499/mo)')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl text-sm transition cursor-pointer">
+                            Talk to Founder
                         </button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. INTERESTED LEADS ENQUIRY FORM (MONGODB ATLAS INTEGRATED) -->
+        <!-- 5. CLEAN ENQUIRY FORM (NO TECHNICAL ENDPOINTS OR DB JARGON) -->
         <section id="enquiry-section" class="py-16 sm:py-24 px-4 sm:px-6 bg-white">
             <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <!-- Left Pitch & Benefits -->
                 <div class="lg:col-span-5 space-y-5">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Get Started Today</span>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Direct Onboarding</span>
                     <h2 class="text-2xl sm:text-4xl font-black text-slate-900 leading-tight">
-                        Request a Free Setup or Custom Quote for Your Gym
+                        Book a Demo or Request Setup for Your Gym
                     </h2>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Tell us about your fitness studio, current member count, and branches. Our onboarding team will set up your custom CRM workspace and migrate your existing Excel/register member data for free.
+                        Leave your gym details below. Our team will connect with you on WhatsApp or call to walk through member import, UPI fee links, and staff setup.
                     </p>
 
-                    <div class="space-y-3 pt-2">
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="database" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-slate-900">Free Excel / Register Data Import</h4>
-                                <p class="text-xs text-slate-500">Send us your existing member sheet and we upload everything before your first login.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="smartphone" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-slate-900">15-Minute Trainer & Cleaner Onboarding</h4>
-                                <p class="text-xs text-slate-500">We configure logins and PINs for every trainer and housekeeping staff member.</p>
-                            </div>
-                        </div>
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-sm text-slate-900">14-Day Risk-Free Trial</h4>
-                                <p class="text-xs text-slate-500">No credit card or upfront setup fee required.</p>
-                            </div>
-                        </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800">What Happens Next</p>
+                        <ul class="space-y-2.5 text-xs text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center shrink-0 text-[11px]">1</span>
+                                <span><strong>15-Minute Walkthrough:</strong> See fee reminders, plan freezes, and staff attendance tailored to your branch.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center shrink-0 text-[11px]">2</span>
+                                <span><strong>Clean Data Import:</strong> Bring your existing register or Excel sheet without losing active expiry dates.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center shrink-0 text-[11px]">3</span>
+                                <span><strong>Same-Day Go-Live:</strong> Trainers and cleaning staff get their 1-tap login PINs right away.</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
-                <!-- Right Enquiry Form Card -->
                 <div class="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
                     <form id="saas-enquiry-form" onsubmit="submitSaasEnquiry(event)" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -521,8 +455,8 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Gym / Fitness Studio Name *</label>
-                                <input type="text" id="enq-gym" required placeholder="e.g., Apex Fitness Studio" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Single-Branch Gym Name *</label>
+                                <input type="text" id="enq-gym" required placeholder="e.g., IronForge Fitness" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
@@ -533,39 +467,37 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">City *</label>
-                                <input type="text" id="enq-city" required placeholder="Bengaluru" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <input type="text" id="enq-city" required placeholder="Mysuru / Bengaluru" class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Active Members</label>
                                 <select id="enq-members" class="w-full px-3.5 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                     <option value="Under 100">Under 100 Members</option>
-                                    <option value="100 - 300" selected>100 – 300 Members</option>
-                                    <option value="300 - 700">300 – 700 Members</option>
-                                    <option value="700+ / Multi-Branch">700+ / Multi-Branch</option>
+                                    <option value="100 - 300" selected>100 – 300 Members (Sweet Spot)</option>
+                                    <option value="300+">300+ Members</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Interested Plan</label>
                                 <select id="enq-plan" class="w-full px-3.5 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                                    <option value="Starter Studio (₹999/mo)">Starter (₹999/mo)</option>
-                                    <option value="Growth Gym (₹1,999/mo)" selected>Growth (₹1,999/mo)</option>
-                                    <option value="Multi-Branch Pro (₹3,999/mo)">Multi-Branch (₹3,999/mo)</option>
+                                    <option value="Core Gym (₹1,299/mo)">Core Gym (₹1,299/mo)</option>
+                                    <option value="Complete Single-Branch (₹2,199/mo)" selected>Complete Single-Branch (₹2,199/mo)</option>
+                                    <option value="High-Touch Onboarding (₹3,499/mo)">High-Touch Onboarding (₹3,499/mo)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Your Requirements / Message</label>
-                            <textarea id="enq-message" rows="3" placeholder="Tell us about your trainers, cleaners, branches, or any custom feature you need..." class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">What Are You Looking to Fix First?</label>
+                            <textarea id="enq-message" rows="3" placeholder="e.g., Collecting pending ₹1,500 dues on WhatsApp, trial follow-ups, plan freeze, or trainer/cleaner attendance..." class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
                         </div>
 
-                        <button type="submit" id="enq-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
-                            <i data-lucide="send" class="w-4 h-4"></i> Submit Enquiry & Request Callback
+                        <button type="submit" id="enq-submit-btn" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-4 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i> Submit Enquiry
                         </button>
 
-                        <!-- Confirmation Banner shown after submission -->
                         <div id="enq-success-banner" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-950 p-4 rounded-2xl text-xs space-y-1">
-                            <p class="font-extrabold text-sm text-emerald-800">✓ Enquiry Received & Saved!</p>
+                            <p id="enq-success-title" class="font-extrabold text-sm text-emerald-800"></p>
                             <p id="enq-success-details" class="text-emerald-900"></p>
                         </div>
                     </form>
@@ -573,30 +505,28 @@
             </div>
         </section>
 
-        <!-- Footer -->
         <footer class="bg-slate-950 text-slate-400 py-10 px-4 sm:px-6 border-t border-slate-900 text-xs">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-2 text-white font-extrabold">
                     <span class="bg-emerald-500 text-slate-950 p-1.5 rounded-lg"><i data-lucide="dumbbell" class="w-4 h-4"></i></span>
-                    <span>GymPulse SaaS India</span>
+                    <span>GymPulse</span>
                 </div>
-                <p>© 2026 GymPulse SaaS. Built for Indian Fitness Studios, CrossFit Boxes, Yoga Centers & Commercial Gyms.</p>
-                <button onclick="launchFullDemo('admin', '1234')" class="text-emerald-400 font-bold hover:underline">Open Live CRM Sandbox →</button>
+                <p>Focused CRM & fee collection for single-branch gyms (100–300 members).</p>
+                <button onclick="openSandboxGate('admin', '1234', 'dashboard')" class="text-emerald-400 font-bold hover:underline cursor-pointer">Open Sandbox →</button>
             </div>
         </footer>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PART B: FULL INTERACTIVE CRM APPLICATION (LAUNCHABLE FROM LANDING)    -->
+    <!-- PART B: FULL INTERACTIVE CRM APPLICATION                              -->
     <!-- ===================================================================== -->
     <div id="crm-demo-wrapper" class="hidden">
 
-        <!-- LOGIN SCREEN (ROLE-BASED ACCESS CONTROL) -->
         <div id="login-screen" class="min-h-screen bg-slate-900 flex items-center justify-center p-4">
             <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6">
                 <div class="flex items-center justify-between">
-                    <button onclick="returnToLandingPage()" class="text-xs font-bold text-slate-500 hover:text-slate-900 flex items-center gap-1">
-                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to SaaS Website
+                    <button onclick="returnToLandingPage()" class="text-xs font-bold text-slate-500 hover:text-slate-900 flex items-center gap-1 cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Back to Website
                     </button>
                     <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Live CRM Sandbox</span>
                 </div>
@@ -618,33 +548,32 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1">PIN / Password</label>
                         <input type="password" id="login-password" required placeholder="••••" class="w-full px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
-                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
                         <i data-lucide="log-in" class="w-4 h-4"></i> Sign In to Dashboard
                     </button>
                 </form>
 
-                <!-- Demo Credentials Quick-Fill Box -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2.5">
                     <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 text-center">1-Click Demo Logins</p>
                     <div class="grid grid-cols-1 gap-2">
-                        <button type="button" onclick="launchFullDemo('admin', '1234')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-indigo-50 border border-slate-200 rounded-xl text-left transition">
+                        <button type="button" onclick="launchFullDemo('admin', '1234')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-indigo-50 border border-slate-200 rounded-xl text-left transition cursor-pointer">
                             <div>
                                 <span class="text-xs font-extrabold text-indigo-700 block">Admin / Gym Owner</span>
-                                <span class="text-[11px] text-slate-500">Full CRM, Members, Leads, Payroll & Approvals</span>
+                                <span class="text-[11px] text-slate-500">Dues Collection, Freeze, Leads & Staff</span>
                             </div>
                             <span class="text-[11px] font-mono bg-slate-100 px-2 py-1 rounded-lg text-slate-700">admin / 1234</span>
                         </button>
-                        <button type="button" onclick="launchFullDemo('pooja', '1111')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-purple-50 border border-slate-200 rounded-xl text-left transition">
+                        <button type="button" onclick="launchFullDemo('pooja', '1111')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-purple-50 border border-slate-200 rounded-xl text-left transition cursor-pointer">
                             <div>
                                 <span class="text-xs font-extrabold text-purple-700 block">Trainer (Pooja Sharma)</span>
-                                <span class="text-[11px] text-slate-500">Unmarked Attendance Prompt, Calendar & Pay Slip</span>
+                                <span class="text-[11px] text-slate-500">1-Tap Attendance & Assigned Clients</span>
                             </div>
                             <span class="text-[11px] font-mono bg-slate-100 px-2 py-1 rounded-lg text-slate-700">pooja / 1111</span>
                         </button>
-                        <button type="button" onclick="launchFullDemo('raju', '2222')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-emerald-50 border border-slate-200 rounded-xl text-left transition">
+                        <button type="button" onclick="launchFullDemo('raju', '2222')" class="flex items-center justify-between px-3 py-2 bg-white hover:bg-emerald-50 border border-slate-200 rounded-xl text-left transition cursor-pointer">
                             <div>
                                 <span class="text-xs font-extrabold text-emerald-700 block">Support Worker (Raju - Cleaner)</span>
-                                <span class="text-[11px] text-slate-500">1-Tap Attendance & Picture Leave Request</span>
+                                <span class="text-[11px] text-slate-500">Zero-Typing Attendance & Picture Leave</span>
                             </div>
                             <span class="text-[11px] font-mono bg-slate-100 px-2 py-1 rounded-lg text-slate-700">raju / 2222</span>
                         </button>
@@ -653,13 +582,9 @@
             </div>
         </div>
 
-        <!-- AUTHENTICATED CRM APPLICATION SHELL -->
         <div id="app-shell" class="hidden">
-
-            <!-- Top Navigation Bar -->
             <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
                 <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                    <!-- Brand -->
                     <div class="flex items-center gap-3">
                         <div class="bg-emerald-500 p-2 rounded-xl text-slate-950">
                             <i data-lucide="dumbbell" class="w-6 h-6"></i>
@@ -670,62 +595,57 @@
                         </div>
                     </div>
 
-                    <!-- Role Switcher + Back to Website + Logout -->
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="returnToLandingPage()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1">
-                            <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i> SaaS Website & Pricing
+                        <button onclick="returnToLandingPage()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i> Website
                         </button>
                         <span id="header-user-badge" class="bg-slate-800 border border-slate-700 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-xl">
                             Admin
                         </span>
-                        <button onclick="logout()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow">
+                        <button onclick="logout()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow cursor-pointer">
                             <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Switch Role
                         </button>
                     </div>
                 </div>
             </header>
 
-            <!-- Main Container -->
             <main class="max-w-7xl mx-auto px-4 pt-5 pb-28 md:pb-12">
-
-                <!-- 1. ADMIN / OWNER VIEW -->
                 <div id="owner-view" class="hidden space-y-6">
                     <nav class="flex overflow-x-auto gap-2 pb-1 no-scrollbar border-b border-slate-200">
-                        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab active-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap bg-white text-indigo-600 border-t border-x border-slate-200 shadow-sm">
+                        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab active-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap bg-white text-indigo-600 border-t border-x border-slate-200 shadow-sm cursor-pointer">
                             <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Daily Pulse
                         </button>
-                        <button onclick="switchTab('members')" data-tab="members" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
-                            <i data-lucide="users" class="w-4 h-4"></i> Members & Freeze
+                        <button onclick="switchTab('members')" data-tab="members" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 cursor-pointer">
+                            <i data-lucide="users" class="w-4 h-4"></i> Dues, Members & Freeze
                         </button>
-                        <button onclick="switchTab('leads')" data-tab="leads" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
-                            <i data-lucide="flame" class="w-4 h-4"></i> Walk-in Leads
+                        <button onclick="switchTab('leads')" data-tab="leads" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 cursor-pointer">
+                            <i data-lucide="flame" class="w-4 h-4"></i> Trials & Leads
                         </button>
-                        <button onclick="switchTab('staff')" data-tab="staff" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
-                            <i data-lucide="clipboard-check" class="w-4 h-4"></i> Trainers & Workers
+                        <button onclick="switchTab('staff')" data-tab="staff" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 cursor-pointer">
+                            <i data-lucide="clipboard-check" class="w-4 h-4"></i> Staff & Attendance
                         </button>
-                        <button onclick="switchTab('payroll')" data-tab="payroll" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100">
-                            <i data-lucide="indian-rupee" class="w-4 h-4"></i> Salary & Payroll
+                        <button onclick="switchTab('payroll')" data-tab="payroll" class="nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 cursor-pointer">
+                            <i data-lucide="indian-rupee" class="w-4 h-4"></i> Pay Slips
                         </button>
                     </nav>
 
-                    <!-- TAB 1: DAILY PULSE DASHBOARD -->
                     <section id="tab-dashboard" class="tab-content space-y-6">
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <button onclick="openModal('modal-add-member')" class="tap-card bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
+                            <button onclick="openModal('modal-add-member')" class="tap-card bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3 cursor-pointer">
                                 <div class="bg-white/20 p-2 rounded-xl"><i data-lucide="user-plus" class="w-5 h-5"></i></div>
                                 <span class="font-bold text-sm text-left">+ New Member<br><span class="text-[11px] font-normal text-indigo-200">30-sec registration</span></span>
                             </button>
-                            <button onclick="openModal('modal-add-lead')" class="tap-card bg-amber-500 hover:bg-amber-600 text-slate-950 p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
+                            <button onclick="openModal('modal-add-lead')" class="tap-card bg-amber-500 hover:bg-amber-600 text-slate-950 p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3 cursor-pointer">
                                 <div class="bg-slate-950/10 p-2 rounded-xl"><i data-lucide="phone-incoming" class="w-5 h-5"></i></div>
-                                <span class="font-bold text-sm text-left">+ Walk-in Lead<br><span class="text-[11px] font-normal text-slate-800">Capture enquiry fast</span></span>
+                                <span class="font-bold text-sm text-left">+ Trial / Lead<br><span class="text-[11px] font-normal text-slate-800">Stop trial ghosting</span></span>
                             </button>
-                            <button onclick="switchTab('staff')" class="tap-card bg-emerald-600 hover:bg-emerald-700 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
-                                <div class="bg-white/20 p-2 rounded-xl"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
-                                <span class="font-bold text-sm text-left">Staff Roster<br><span class="text-[11px] font-normal text-emerald-100">Attendance & Leaves</span></span>
+                            <button onclick="switchTab('members')" class="tap-card bg-emerald-600 hover:bg-emerald-700 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3 cursor-pointer">
+                                <div class="bg-white/20 p-2 rounded-xl"><i data-lucide="indian-rupee" class="w-5 h-5"></i></div>
+                                <span class="font-bold text-sm text-left">Collect Dues<br><span class="text-[11px] font-normal text-emerald-100">UPI link & reminders</span></span>
                             </button>
-                            <button onclick="switchTab('payroll')" class="tap-card bg-slate-800 hover:bg-slate-900 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3">
-                                <div class="bg-white/10 p-2 rounded-xl"><i data-lucide="file-down" class="w-5 h-5 text-emerald-400"></i></div>
-                                <span class="font-bold text-sm text-left">Salary & PDF<br><span class="text-[11px] font-normal text-slate-300">Auto-calculated slips</span></span>
+                            <button onclick="switchTab('staff')" class="tap-card bg-slate-800 hover:bg-slate-900 text-white p-4 rounded-2xl shadow-sm flex flex-col items-start justify-between gap-3 cursor-pointer">
+                                <div class="bg-white/10 p-2 rounded-xl"><i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-400"></i></div>
+                                <span class="font-bold text-sm text-left">Staff Roster<br><span class="text-[11px] font-normal text-slate-300">Attendance & leaves</span></span>
                             </button>
                         </div>
 
@@ -735,9 +655,9 @@
                             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
                                 <div class="flex items-center justify-between mb-4">
                                     <h3 class="font-bold text-slate-800 flex items-center gap-2">
-                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Expiring Soon & Dues
+                                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Collect Dues & Renewals First
                                     </h3>
-                                    <button onclick="switchTab('members')" class="text-xs font-semibold text-indigo-600 hover:underline">View All</button>
+                                    <button onclick="switchTab('members')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">View All</button>
                                 </div>
                                 <div id="dashboard-renewals" class="space-y-3"></div>
                             </div>
@@ -747,30 +667,29 @@
                                     <h3 class="font-bold text-slate-800 flex items-center gap-2">
                                         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Today's Staff & Leave Alerts
                                     </h3>
-                                    <button onclick="switchTab('staff')" class="text-xs font-semibold text-indigo-600 hover:underline">Manage Staff</button>
+                                    <button onclick="switchTab('staff')" class="text-xs font-semibold text-indigo-600 hover:underline cursor-pointer">Manage Staff</button>
                                 </div>
                                 <div id="dashboard-staff-alerts" class="space-y-3"></div>
                             </div>
                         </div>
                     </section>
 
-                    <!-- TAB 2: MEMBERS & FREEZE MANAGEMENT -->
                     <section id="tab-members" class="tab-content hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <h2 class="text-lg font-extrabold text-slate-900">Members, Freeze & Old Archives</h2>
-                                <p class="text-xs text-slate-500">Freeze plans during travel, collect pending balances, or archive old/inactive customers safely.</p>
+                                <h2 class="text-lg font-extrabold text-slate-900">Dues Collection, Plan Freeze & Members</h2>
+                                <p class="text-xs text-slate-500">Send WhatsApp UPI payment links, mark balances collected, or freeze plans with auto-extension.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <input type="text" id="member-search" onkeyup="renderMembers()" placeholder="Search name or phone..." class="px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-48">
                                 <select id="member-filter" onchange="renderMembers()" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
                                     <option value="ALL">Current (Active & Frozen)</option>
+                                    <option value="Expiring">Pending Dues / Expiring Soon</option>
                                     <option value="Active">Active Only</option>
                                     <option value="Frozen">Frozen (Paused)</option>
-                                    <option value="Expiring">Expiring / Due</option>
                                     <option value="Archived">Old / Archived Customers</option>
                                 </select>
-                                <button onclick="openModal('modal-add-member')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 shadow-sm">
+                                <button onclick="openModal('modal-add-member')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 shadow-sm cursor-pointer">
                                     <i data-lucide="plus" class="w-4 h-4"></i> Add Member
                                 </button>
                             </div>
@@ -778,26 +697,24 @@
                         <div id="members-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                     </section>
 
-                    <!-- TAB 3: WALK-IN LEADS -->
                     <section id="tab-leads" class="tab-content hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <h2 class="text-lg font-extrabold text-slate-900">Walk-in & Phone Leads</h2>
-                                <p class="text-xs text-slate-500">1-Tap WhatsApp follow-up or instant conversion to paid member.</p>
+                                <h2 class="text-lg font-extrabold text-slate-900">Walk-in & Free Trial Follow-Ups</h2>
+                                <p class="text-xs text-slate-500">Follow up on WhatsApp before trials go cold and convert to paid plans in 1 click.</p>
                             </div>
-                            <button onclick="openModal('modal-add-lead')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 shadow-sm">
-                                <i data-lucide="plus" class="w-4 h-4"></i> New Walk-in Lead
+                            <button onclick="openModal('modal-add-lead')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 shadow-sm cursor-pointer">
+                                <i data-lucide="plus" class="w-4 h-4"></i> New Trial / Lead
                             </button>
                         </div>
                         <div id="leads-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                     </section>
 
-                    <!-- TAB 4: TRAINERS & SUPPORT WORKERS -->
                     <section id="tab-staff" class="tab-content hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
                                 <h2 class="text-lg font-extrabold text-slate-900">Trainers, Workers & Resigned Roster</h2>
-                                <p class="text-xs text-slate-500">Mark attendance, inspect monthly attendance calendars, or offboard resigned staff.</p>
+                                <p class="text-xs text-slate-500">1-tap attendance, picture leave approvals, monthly grids, and clean offboarding.</p>
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <select id="staff-status-filter" onchange="renderStaff()" class="px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white">
@@ -805,7 +722,7 @@
                                     <option value="Resigned">Resigned / Former Staff</option>
                                     <option value="ALL">All Staff</option>
                                 </select>
-                                <button onclick="openModal('modal-add-staff')" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5">
+                                <button onclick="openModal('modal-add-staff')" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
                                     <i data-lucide="user-plus" class="w-4 h-4"></i> Add Staff
                                 </button>
                             </div>
@@ -821,12 +738,11 @@
                         <div id="staff-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                     </section>
 
-                    <!-- TAB 5: SALARY & PAYROLL -->
                     <section id="tab-payroll" class="tab-content hidden space-y-5">
                         <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
-                                <h2 class="text-lg font-extrabold text-slate-900">Real-Time Salary Calculator & Pay Slips</h2>
-                                <p class="text-xs text-slate-500">Auto-calculates payable salary from attendance logs (with 2 paid leaves/month). Download printable PDF slips.</p>
+                                <h2 class="text-lg font-extrabold text-slate-900">Attendance-Linked Pay Slips</h2>
+                                <p class="text-xs text-slate-500">Generated automatically from attendance logs once daily attendance is tracked.</p>
                             </div>
                             <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
                                 <span class="text-xs font-bold text-emerald-900">Formula: (Base ÷ 30) × Payable Days</span>
@@ -836,79 +752,71 @@
                     </section>
                 </div>
 
-                <!-- 2. TRAINER DASHBOARD VIEW -->
                 <div id="trainer-view" class="hidden space-y-6 max-w-4xl mx-auto"></div>
-
-                <!-- 3. WORKER / CLEANER DASHBOARD VIEW -->
                 <div id="worker-view" class="hidden space-y-6 max-w-xl mx-auto"></div>
-
             </main>
 
-            <!-- Mobile Bottom Navigation Bar (Owner View Only) -->
             <div id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 grid grid-cols-5 py-1.5 px-1 shadow-lg">
                 <button onclick="switchTab('dashboard')" data-mob-tab="dashboard" class="mob-tab flex flex-col items-center justify-center py-1 text-indigo-600 font-bold text-[10px]">
                     <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i> Pulse
                 </button>
                 <button onclick="switchTab('members')" data-mob-tab="members" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
-                    <i data-lucide="users" class="w-4 h-4 mb-0.5"></i> Members
+                    <i data-lucide="indian-rupee" class="w-4 h-4 mb-0.5"></i> Dues
                 </button>
                 <button onclick="switchTab('leads')" data-mob-tab="leads" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
-                    <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i> Leads
+                    <i data-lucide="flame" class="w-4 h-4 mb-0.5"></i> Trials
                 </button>
                 <button onclick="switchTab('staff')" data-mob-tab="staff" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
                     <i data-lucide="clipboard-check" class="w-4 h-4 mb-0.5"></i> Staff
                 </button>
                 <button onclick="switchTab('payroll')" data-mob-tab="payroll" class="mob-tab flex flex-col items-center justify-center py-1 text-slate-500 font-medium text-[10px]">
-                    <i data-lucide="indian-rupee" class="w-4 h-4 mb-0.5"></i> Salary
+                    <i data-lucide="file-text" class="w-4 h-4 mb-0.5"></i> Slips
                 </button>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODALS (SAAS TRIAL SIGNUP + ALL CRM OPERATIONS)                       -->
+    <!-- MODALS                                                                -->
     <!-- ===================================================================== -->
     <div id="modal-backdrop" onclick="closeAllModals()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-[60] hidden flex items-center justify-center p-4">
 
-        <!-- 0. SaaS 14-Day Free Trial Signup Modal -->
-        <div id="modal-trial-signup" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <!-- Pre-Sandbox Lead Capture Gate -->
+        <div id="modal-sandbox-gate" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                    <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">14-Day Free Trial</span>
-                    <h3 id="trial-plan-title" class="font-extrabold text-lg text-slate-900 mt-1">Start Your GymPulse SaaS Workspace</h3>
+                    <span class="text-[10px] font-extrabold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">14-Day Sandbox Access</span>
+                    <h3 class="font-extrabold text-lg text-slate-900 mt-1">Enter WhatsApp to Launch Demo</h3>
                 </div>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form onsubmit="submitTrialSignup(event)" class="space-y-3.5">
+            <p class="text-xs text-slate-600 leading-relaxed">
+                We capture your WhatsApp number before opening the sandbox so we can help if you want a live gym setup. Your enquiry is also logged for follow-up.
+            </p>
+            <form onsubmit="submitSandboxGate(event)" class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Gym / Fitness Studio Name *</label>
-                    <input type="text" id="trial-gym-name" required placeholder="e.g., IronPulse Fitness Bengaluru" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Owner Name *</label>
-                        <input type="text" required placeholder="Vikram Rao" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp *</label>
-                        <input type="tel" required placeholder="9880011223" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
-                    </div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Name *</label>
+                    <input type="text" id="gate-name" required placeholder="e.g., Rohan Deshpande" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">City</label>
-                    <input type="text" required placeholder="Bengaluru / Mumbai / Delhi" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Mobile Number *</label>
+                    <input type="tel" id="gate-phone" required placeholder="e.g., 9845011223" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
                 </div>
-                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md transition">
-                    Create Instant Workspace & Launch CRM →
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Gym Name & City *</label>
+                    <input type="text" id="gate-gym" required placeholder="e.g., PowerZone Gym, Mysuru" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                    Unlock Sandbox Now →
                 </button>
             </form>
         </div>
 
-        <!-- 1. Add / Edit Member Modal -->
+        <!-- Add / Edit Member Modal -->
         <div id="modal-add-member" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 id="member-modal-title" class="font-extrabold text-lg text-slate-900">Register New Member</h3>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form id="form-member" onsubmit="saveMember(event)" class="space-y-3.5">
                 <input type="hidden" id="mem-id">
@@ -955,22 +863,22 @@
                         <input type="number" id="mem-paid-fee" value="4000" required class="w-full px-3 py-2 border border-emerald-300 rounded-xl text-sm bg-white">
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md transition cursor-pointer">
                     Save Member Record
                 </button>
             </form>
         </div>
 
-        <!-- 2. Freeze Membership Modal -->
+        <!-- Freeze Membership Modal -->
         <div id="modal-freeze" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="font-extrabold text-lg text-sky-900 flex items-center gap-2">
                     <i data-lucide="snowflake" class="w-5 h-5 text-sky-500"></i> Freeze Membership
                 </h3>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <p class="text-sm text-slate-600">
-                Pausing membership for <strong id="freeze-member-name" class="text-slate-900">Member</strong>. When unfrozen later, their expiry date automatically extends by the frozen days!
+                Pausing membership for <strong id="freeze-member-name" class="text-slate-900">Member</strong>. Unfreezing later automatically extends expiry by the exact frozen days.
             </p>
             <input type="hidden" id="freeze-member-id">
             <div>
@@ -982,16 +890,16 @@
                     <button type="button" onclick="selectFreezeReason(this, 'Personal')" class="freeze-reason-btn border border-slate-200 text-slate-700 font-semibold text-xs py-2.5 px-3 rounded-xl">🙏 Personal</button>
                 </div>
             </div>
-            <button onclick="confirmFreezeMember()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl shadow-md">
+            <button onclick="confirmFreezeMember()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl shadow-md cursor-pointer">
                 Confirm Freeze Now
             </button>
         </div>
 
-        <!-- 3. Add Walk-in Lead Modal -->
+        <!-- Add Walk-in / Trial Lead Modal -->
         <div id="modal-add-lead" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-extrabold text-lg text-slate-900">Quick Walk-in Lead (10 Sec)</h3>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <h3 class="font-extrabold text-lg text-slate-900">Quick Walk-in / Trial Lead (10 Sec)</h3>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="saveLead(event)" class="space-y-3.5">
                 <div>
@@ -1004,7 +912,7 @@
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Fitness Goal</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Goal / Trial Slot</label>
                         <select id="lead-goal" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
                             <option value="Weight Loss">Weight Loss</option>
                             <option value="Muscle Gain">Muscle Gain</option>
@@ -1013,25 +921,25 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Interest Level</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Stage</label>
                         <select id="lead-temp" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm bg-white">
+                            <option value="Trial">👟 Free Trial Today</option>
                             <option value="Hot">🔥 Hot (Joining Soon)</option>
                             <option value="Warm">🌤️ Warm (Comparing)</option>
-                            <option value="Trial">👟 Booked Free Trial</option>
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 rounded-xl shadow-md">
-                    Save Walk-in Lead
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3 rounded-xl shadow-md cursor-pointer">
+                    Save Trial / Lead
                 </button>
             </form>
         </div>
 
-        <!-- 4. Add Staff Modal -->
+        <!-- Add Staff Modal -->
         <div id="modal-add-staff" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="font-extrabold text-lg text-slate-900">Add Trainer or Support Worker</h3>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="saveStaff(event)" class="space-y-3.5">
                 <div class="grid grid-cols-2 gap-3">
@@ -1075,20 +983,20 @@
                         <input type="text" id="staff-pin" required placeholder="e.g., 3333" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm bg-white">
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-md">
+                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl shadow-md cursor-pointer">
                     Add to Roster & Create Login
                 </button>
             </form>
         </div>
 
-        <!-- 5. Visual Zero-Typing Leave Request Modal -->
+        <!-- Picture Leave Kiosk Modal -->
         <div id="modal-leave-kiosk" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h3 class="font-extrabold text-lg text-slate-900">Request Time Off</h3>
                     <p class="text-xs text-slate-500">For: <strong id="kiosk-leave-staff-name" class="text-emerald-700">Staff</strong></p>
                 </div>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <input type="hidden" id="kiosk-leave-staff-id">
 
@@ -1125,28 +1033,28 @@
                 </div>
             </div>
 
-            <button onclick="submitKioskLeave()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-base">
+            <button onclick="submitKioskLeave()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-2xl shadow-lg text-base cursor-pointer">
                 Send Request to Admin ✓
             </button>
         </div>
 
-        <!-- 6. Monthly Attendance Calendar Modal -->
+        <!-- Monthly Attendance Calendar Modal -->
         <div id="modal-attendance-calendar" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h3 id="cal-modal-title" class="font-extrabold text-lg text-slate-900">Attendance Calendar</h3>
                     <p id="cal-modal-subtitle" class="text-xs text-slate-500">Monthly view since date of joining</p>
                 </div>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div id="cal-modal-body" class="space-y-4"></div>
         </div>
 
-        <!-- 7. Edit Salary / Bonus Modal -->
+        <!-- Edit Salary Modal -->
         <div id="modal-edit-salary" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="font-extrabold text-lg text-slate-900">Configure Staff Salary</h3>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="saveSalaryConfig(event)" class="space-y-3.5">
                 <input type="hidden" id="sal-staff-id">
@@ -1165,24 +1073,24 @@
                         <input type="number" id="sal-deduction" required min="0" value="0" class="w-full px-3.5 py-2.5 border border-rose-300 rounded-xl text-sm">
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-md cursor-pointer">
                     Update Salary & Recalculate
                 </button>
             </form>
         </div>
 
-        <!-- 8. Printable / Downloadable Salary Slip PDF Modal -->
+        <!-- Salary Slip Modal -->
         <div id="modal-salary-slip" onclick="event.stopPropagation()" class="modal-box hidden bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="font-extrabold text-lg text-slate-900">Official Salary Slip Preview</h3>
-                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <button onclick="closeAllModals()" class="p-1.5 rounded-full hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div id="salary-slip-printable" class="border border-slate-300 rounded-2xl p-5 bg-white text-slate-900 space-y-4"></div>
             <div class="flex gap-2">
-                <button onclick="downloadSalaryPDF()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm">
+                <button onclick="downloadSalaryPDF()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 text-sm cursor-pointer">
                     <i data-lucide="download" class="w-4 h-4"></i> Download / Save as PDF
                 </button>
-                <button onclick="closeAllModals()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm">
+                <button onclick="closeAllModals()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm cursor-pointer">
                     Close
                 </button>
             </div>
@@ -1190,9 +1098,6 @@
 
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: SAAS LANDING + FULL ROLE-BASED CRM ENGINE                 -->
-    <!-- ===================================================================== -->
     <script>
         function getOffsetDate(daysOffset) {
             const d = new Date();
@@ -1206,59 +1111,133 @@
             return Math.ceil((d2 - d1) / (1000 * 60 * 60 * 24));
         }
 
-        // SaaS Pricing Toggle
+        // Interactive Hero Floor Simulator
+        function triggerHeroAction(type) {
+            const statusLabel = document.getElementById('hero-sim-status');
+            if (type === 'upi') {
+                document.getElementById('hero-upi-pill').className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300';
+                document.getElementById('hero-upi-pill').innerText = '✓ Link Sent';
+                document.getElementById('hero-upi-sub').innerText = 'WhatsApp UPI link delivered';
+                statusLabel.innerText = '📲 WhatsApp UPI reminder sent to Priya Nair';
+                showToast('📲 WhatsApp UPI payment link sent for ₹1,500!');
+            } else if (type === 'freeze') {
+                const pill = document.getElementById('hero-freeze-pill');
+                const sub = document.getElementById('hero-freeze-sub');
+                const isFrozen = pill.innerText.includes('Frozen');
+                if (!isFrozen) {
+                    pill.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-300';
+                    pill.innerText = '❄️ Frozen';
+                    sub.innerText = 'Tap again to unfreeze & extend';
+                    statusLabel.innerText = '❄️ Plan paused — expiry auto-extends on return';
+                    showToast('❄️ Plan frozen! Expiry date will auto-extend on unfreeze.');
+                } else {
+                    pill.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300';
+                    pill.innerText = '✓ +6 Days Added';
+                    sub.innerText = 'Expiry extended automatically';
+                    statusLabel.innerText = '✓ Unfrozen — +6 days added automatically';
+                    showToast('✓ Unfrozen! +6 paused days added automatically.');
+                }
+            } else if (type === 'attendance') {
+                document.getElementById('hero-att-pill').className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300';
+                document.getElementById('hero-att-pill').innerText = '✓ Present';
+                document.getElementById('hero-att-sub').innerText = 'Logged for today in 1 tap';
+                statusLabel.innerText = '👍 Raju marked Present for today';
+                showToast('👍 Raju marked Present in 1 tap!');
+            }
+        }
+
         function setBillingCycle(cycle) {
             const mBtn = document.getElementById('bill-monthly-btn');
             const aBtn = document.getElementById('bill-annual-btn');
             if (cycle === 'annual') {
-                aBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition';
-                mBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
-                document.getElementById('price-starter').innerText = '₹799';
-                document.getElementById('price-growth').innerText = '₹1,599';
-                document.getElementById('price-pro').innerText = '₹3,199';
+                aBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition cursor-pointer';
+                mBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                document.getElementById('price-starter').innerText = '₹1,039';
+                document.getElementById('price-growth').innerText = '₹1,759';
+                document.getElementById('price-pro').innerText = '₹2,799';
             } else {
-                mBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition';
-                aBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
-                document.getElementById('price-starter').innerText = '₹999';
-                document.getElementById('price-growth').innerText = '₹1,999';
-                document.getElementById('price-pro').innerText = '₹3,999';
+                mBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition cursor-pointer';
+                aBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                document.getElementById('price-starter').innerText = '₹1,299';
+                document.getElementById('price-growth').innerText = '₹2,199';
+                document.getElementById('price-pro').innerText = '₹3,499';
             }
         }
 
-        function openTrialSignup(planName) {
-            document.getElementById('trial-plan-title').innerText = `Start 14-Day Free Trial — ${planName}`;
-            openModal('modal-trial-signup');
+        function selectPlanAndScroll(planLabel) {
+            const planSelect = document.getElementById('enq-plan');
+            for (const opt of planSelect.options) {
+                if (opt.value === planLabel) {
+                    planSelect.value = planLabel;
+                    break;
+                }
+            }
+            document.getElementById('enquiry-section').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('enq-name').focus();
         }
 
-        function submitTrialSignup(e) {
+        // Sandbox lead capture gate
+        let pendingSandboxLaunch = { username: 'admin', password: '1234', tab: 'dashboard' };
+
+        function openSandboxGate(username, password, tab = 'dashboard') {
+            pendingSandboxLaunch = { username, password, tab };
+            const captured = JSON.parse(localStorage.getItem('gympulse_sandbox_lead') || 'null');
+            if (captured && captured.phone) {
+                launchFullDemo(username, password, tab);
+                return;
+            }
+            openModal('modal-sandbox-gate');
+        }
+
+        async function submitSandboxGate(e) {
             e.preventDefault();
-            const gymName = document.getElementById('trial-gym-name').value.trim();
+            const name = document.getElementById('gate-name').value.trim();
+            const phone = document.getElementById('gate-phone').value.trim();
+            const gym = document.getElementById('gate-gym').value.trim();
+
+            const payload = {
+                name,
+                phone,
+                gymName: gym,
+                city: 'Sandbox Visitor',
+                memberCount: '100 - 300',
+                interestedPlan: 'Sandbox Trial',
+                message: `Unlocked sandbox via ${pendingSandboxLaunch.username} role`,
+                source: 'Sandbox Lead Gate',
+                createdAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('gympulse_sandbox_lead', JSON.stringify(payload));
+            await saveEnquiryRecord(payload);
             closeAllModals();
-            showToast(`🎉 Workspace created for ${gymName}! Launching your live Admin CRM...`);
-            launchFullDemo('admin', '1234');
+            launchFullDemo(pendingSandboxLaunch.username, pendingSandboxLaunch.password, pendingSandboxLaunch.tab);
         }
 
-        // =====================================================================
-        // MONGODB ATLAS LEAD ENQUIRY CONNECTOR
-        // Cluster URI: mongodb+srv://akshayjai19001900_db_user:<db_password>@cluster0.crz5bwq.mongodb.net/
-        // Note: Browsers cannot open raw TCP mongodb+srv:// sockets directly for security.
-        // Set MONGODB_CONFIG.apiEndpoint to your serverless API route (e.g. /api/enquiries)
-        // or MongoDB Atlas HTTPS Data API URL to persist directly into cluster0.crz5bwq.mongodb.net.
-        // =====================================================================
-        const MONGODB_CONFIG = {
-            clusterUri: 'mongodb+srv://akshayjai19001900_db_user:Akshay_2001@cluster0.crz5bwq.mongodb.net/',
-            database: 'gympulse_saas',
-            collection: 'interested_leads',
-            // Replace with your deployed Vercel/Netlify serverless endpoint '/api/enquiries'
-            apiEndpoint: '/api/enquiries'
-        };
+        // Background persistence helper (clean UI messaging without technical/DB jargon)
+        async function saveEnquiryRecord(payload) {
+            const endpoints = ['http://localhost:5000/api/enquire', '/api/enquire'];
+            for (const url of endpoints) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json().catch(() => ({}));
+                    if (res.ok && data.ok !== false) {
+                        return { saved: true };
+                    }
+                } catch (_) {}
+            }
+            return { saved: false };
+        }
 
         async function submitSaasEnquiry(e) {
             e.preventDefault();
             const btn = document.getElementById('enq-submit-btn');
             const originalHtml = btn.innerHTML;
             btn.disabled = true;
-            btn.innerHTML = '<span>Saving Enquiry...</span>';
+            btn.innerHTML = '<span>Submitting Enquiry...</span>';
 
             const leadPayload = {
                 name: document.getElementById('enq-name').value.trim(),
@@ -1269,28 +1248,10 @@
                 memberCount: document.getElementById('enq-members').value,
                 interestedPlan: document.getElementById('enq-plan').value,
                 message: document.getElementById('enq-message').value.trim(),
-                source: 'GymPulse SaaS Landing Page',
+                source: 'GymPulse Landing Page',
                 createdAt: new Date().toISOString()
             };
 
-            let savedToCloudApi = false;
-
-            try {
-                // Attempt POST to backend API connected to cluster0.crz5bwq.mongodb.net
-                const res = await fetch(MONGODB_CONFIG.apiEndpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(leadPayload)
-                });
-                if (res.ok) {
-                    savedToCloudApi = true;
-                }
-            } catch (err) {
-                // Fallback when running as a static HTML file before backend endpoint is attached
-                savedToCloudApi = false;
-            }
-
-            // Persist in localStorage & inject into live CRM Walk-in Leads so owner can inspect immediately
             const existingEnquiries = JSON.parse(localStorage.getItem('gympulse_enquiries') || '[]');
             existingEnquiries.unshift(leadPayload);
             localStorage.setItem('gympulse_enquiries', JSON.stringify(existingEnquiries));
@@ -1299,27 +1260,28 @@
                 id: 'L' + Math.floor(100 + Math.random() * 900),
                 name: `${leadPayload.name} (${leadPayload.gymName})`,
                 phone: leadPayload.phone,
-                goal: `${leadPayload.interestedPlan} • ${leadPayload.city}`,
+                goal: `${leadPayload.interestedPlan} · ${leadPayload.city}`,
                 temp: 'Hot',
-                date: 'Website Enquiry (Just now)'
+                date: 'Just now'
             });
+
+            await saveEnquiryRecord(leadPayload);
 
             btn.disabled = false;
             btn.innerHTML = originalHtml;
             e.target.reset();
 
             const banner = document.getElementById('enq-success-banner');
+            const title = document.getElementById('enq-success-title');
             const details = document.getElementById('enq-success-details');
             banner.classList.remove('hidden');
-            details.innerText = savedToCloudApi
-                ? `Thank you, ${leadPayload.name}! Your enquiry for ${leadPayload.gymName} has been stored in MongoDB Atlas (${MONGODB_CONFIG.database}.${MONGODB_CONFIG.collection}). Our team will call ${leadPayload.phone} shortly.`
-                : `Thank you, ${leadPayload.name}! Your enquiry for ${leadPayload.gymName} is recorded (and added to the Live CRM Leads tab). Connect your /api/enquiries route with your MongoDB password to sync directly to cluster0.crz5bwq.mongodb.net.`;
 
+            title.innerText = '✓ Demo & Setup Request Received';
+            details.innerText = `Thank you, ${leadPayload.name}! We have recorded your enquiry for ${leadPayload.gymName} (${leadPayload.city}) and will reach out shortly on ${leadPayload.phone}.`;
             showToast(`✓ Enquiry submitted for ${leadPayload.gymName}!`);
             lucide.createIcons();
         }
 
-        // Launch Full-Screen Interactive CRM Demo from Landing Page
         function launchFullDemo(username, password, initialAdminTab = 'dashboard') {
             document.getElementById('saas-landing-page').classList.add('hidden');
             document.getElementById('crm-demo-wrapper').classList.remove('hidden');
@@ -1343,10 +1305,8 @@
             lucide.createIcons();
         }
 
-        // Current Authenticated User Session
         let currentUser = null;
 
-        // Initial Realistic Gym Demo State
         let state = {
             adminAccount: {
                 id: 'ADMIN01',
@@ -1402,7 +1362,7 @@
                     plan: '1 Month',
                     expiry: getOffsetDate(18),
                     totalFee: 1500,
-                    paidFee: 1000,
+                    paidFee: 0,
                     status: 'Active',
                     trainer: 'General Floor',
                     frozenDate: null,
@@ -1423,8 +1383,8 @@
                 }
             ],
             leads: [
-                { id: 'L201', name: 'Siddharth Verma', phone: '9890112233', goal: 'Weight Loss', temp: 'Hot', date: 'Today, 10:30 AM' },
-                { id: 'L202', name: 'Ananya Joshi', phone: '9822334455', goal: 'Personal Training', temp: 'Trial', date: 'Yesterday' },
+                { id: 'L201', name: 'Siddharth Verma', phone: '9890112233', goal: 'Weight Loss', temp: 'Trial', date: 'Trial Today, 7:00 AM' },
+                { id: 'L202', name: 'Ananya Joshi', phone: '9822334455', goal: 'Personal Training', temp: 'Hot', date: 'Yesterday' },
                 { id: 'L203', name: 'Manoj Tiwari', phone: '9922887766', goal: 'Muscle Gain', temp: 'Warm', date: '2 days ago' }
             ],
             staff: [
@@ -1619,7 +1579,7 @@
                 return;
             }
 
-            showToast('Invalid Username or PIN. Use the 1-click demo buttons.', 'warning');
+            showToast('Invalid Username or PIN.', 'warning');
         }
 
         function enterAppShell(initialAdminTab = 'dashboard') {
@@ -1642,7 +1602,7 @@
                 ownerView.classList.remove('hidden');
                 mobNav.classList.remove('hidden');
                 badge.innerText = '🛡️ Admin Access';
-                subtitle.innerText = 'Full Gym Management & Approvals';
+                subtitle.innerText = 'Collections, Freeze, Trials & Staff';
                 switchTab(initialAdminTab);
             } else if (currentUser.role === 'trainer') {
                 trainerView.classList.remove('hidden');
@@ -1704,9 +1664,9 @@
 
             document.querySelectorAll('.nav-tab').forEach(btn => {
                 if (btn.dataset.tab === tabName) {
-                    btn.className = 'nav-tab active-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap bg-white text-indigo-600 border-t border-x border-slate-200 shadow-sm';
+                    btn.className = 'nav-tab active-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap bg-white text-indigo-600 border-t border-x border-slate-200 shadow-sm cursor-pointer';
                 } else {
-                    btn.className = 'nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100';
+                    btn.className = 'nav-tab px-4 py-2.5 rounded-t-xl font-semibold text-sm flex items-center gap-2 whitespace-nowrap text-slate-600 hover:bg-slate-100 cursor-pointer';
                 }
             });
 
@@ -1732,15 +1692,15 @@
 
             document.getElementById('kpi-cards').innerHTML = `
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500">Pending Dues to Collect</p>
+                    <p class="text-2xl font-extrabold text-rose-600 mt-1">₹${totalPendingDues.toLocaleString('en-IN')}</p>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                     <p class="text-xs font-semibold text-slate-500">Active Members</p>
                     <p class="text-2xl font-extrabold text-slate-900 mt-1">${activeCount} <span class="text-xs font-semibold text-sky-600 bg-sky-50 px-2 py-0.5 rounded-full">${frozenCount} Frozen</span></p>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                    <p class="text-xs font-semibold text-slate-500">Pending Fee Dues</p>
-                    <p class="text-2xl font-extrabold text-rose-600 mt-1">₹${totalPendingDues.toLocaleString('en-IN')}</p>
-                </div>
-                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-                    <p class="text-xs font-semibold text-slate-500">Open Walk-in Leads</p>
+                    <p class="text-xs font-semibold text-slate-500">Trials & Leads to Follow Up</p>
                     <p class="text-2xl font-extrabold text-amber-600 mt-1">${state.leads.length}</p>
                 </div>
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
@@ -1754,20 +1714,23 @@
                 const due = m.totalFee - m.paidFee;
                 const daysLeft = daysBetween(today, m.expiry);
                 return `
-                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 gap-2">
                         <div>
                             <p class="font-bold text-sm text-slate-900">${m.name}</p>
                             <p class="text-xs text-slate-500">
-                                ${due > 0 ? `<span class="text-rose-600 font-semibold">₹${due} Balance Due</span> • ` : ''}
+                                ${due > 0 ? `<span class="text-rose-600 font-semibold">₹${due} Due</span> • ` : ''}
                                 ${daysLeft <= 7 ? `<span class="text-amber-600 font-semibold">Expires in ${daysLeft}d</span>` : `Valid till ${m.expiry}`}
                             </p>
                         </div>
-                        <button onclick="sendWhatsAppReminder('${m.name}', '${m.phone}', ${due}, '${m.expiry}')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs">
-                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Remind
-                        </button>
+                        <div class="flex items-center gap-1.5">
+                            ${due > 0 ? `<button onclick="clearMemberDue('${m.id}')" class="bg-slate-900 hover:bg-slate-800 text-white px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Mark Paid</button>` : ''}
+                            <button onclick="sendWhatsAppReminder('${m.name}', '${m.phone}', ${due}, '${m.expiry}')" class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1 shadow-xs cursor-pointer">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> UPI Link
+                            </button>
+                        </div>
                     </div>
                 `;
-            }).join('') : `<p class="text-xs text-slate-400 py-4 text-center">All members are paid up & active!</p>`;
+            }).join('') : `<p class="text-xs text-slate-400 py-4 text-center">All dues collected & renewals up to date!</p>`;
 
             const pendingLeaves = state.leaveRequests.filter(l => l.status === 'Pending');
             document.getElementById('dashboard-staff-alerts').innerHTML = `
@@ -1778,8 +1741,8 @@
                             <p class="font-bold text-sm text-slate-900 mt-1">${l.staffName} — ${l.reason} (${l.day})</p>
                         </div>
                         <div class="flex gap-1.5">
-                            <button onclick="handleLeaveDecision('${l.id}', 'Approved')" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold">Approve</button>
-                            <button onclick="handleLeaveDecision('${l.id}', 'Rejected')" class="bg-rose-100 text-rose-800 px-2.5 py-1.5 rounded-lg text-xs font-bold">Decline</button>
+                            <button onclick="handleLeaveDecision('${l.id}', 'Approved')" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Approve</button>
+                            <button onclick="handleLeaveDecision('${l.id}', 'Rejected')" class="bg-rose-100 text-rose-800 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">Decline</button>
                         </div>
                     </div>
                 `).join('')}
@@ -1844,7 +1807,7 @@
                                     <strong class="text-slate-800">${m.expiry}</strong>
                                 </div>
                                 <div>
-                                    <span class="text-slate-400 block">Fee Status</span>
+                                    <span class="text-slate-400 block">Fee Balance</span>
                                     ${due > 0
                                         ? `<strong class="text-rose-600">₹${due} Due</strong>`
                                         : `<strong class="text-emerald-600">Paid Full (₹${m.totalFee})</strong>`}
@@ -1856,30 +1819,33 @@
 
                         <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
                             ${isArchived ? `
-                                <button onclick="reactivateMember('${m.id}')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                                <button onclick="reactivateMember('${m.id}')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
                                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Re-Activate Old Member
                                 </button>
                             ` : `
-                                <button onclick="openEditMember('${m.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                ${due > 0 ? `
+                                    <button onclick="sendWhatsAppReminder('${m.name}', '${m.phone}', ${due}, '${m.expiry}')" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs py-2 px-3 rounded-xl cursor-pointer">
+                                        Send UPI Link
+                                    </button>
+                                    <button onclick="clearMemberDue('${m.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded-xl cursor-pointer">
+                                        ✓ Collect ₹${due}
+                                    </button>
+                                ` : ''}
+                                <button onclick="openEditMember('${m.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
                                     <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit
                                 </button>
                                 ${isFrozen ? `
-                                    <button onclick="unfreezeMember('${m.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                    <button onclick="unfreezeMember('${m.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
                                         <i data-lucide="play" class="w-3.5 h-3.5"></i> Unfreeze (+${frozenDays}d)
                                     </button>
                                 ` : `
-                                    <button onclick="openFreezeModal('${m.id}')" class="flex-1 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                                    <button onclick="openFreezeModal('${m.id}')" class="flex-1 bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
                                         <i data-lucide="snowflake" class="w-3.5 h-3.5"></i> Freeze
                                     </button>
                                 `}
-                                <button onclick="archiveMember('${m.id}')" title="Move old customer to archive" class="bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold text-xs py-2 px-2.5 rounded-xl">
+                                <button onclick="archiveMember('${m.id}')" title="Move old customer to archive" class="bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-700 font-semibold text-xs py-2 px-2.5 rounded-xl cursor-pointer">
                                     <i data-lucide="archive" class="w-3.5 h-3.5"></i>
                                 </button>
-                                ${due > 0 ? `
-                                    <button onclick="clearMemberDue('${m.id}')" class="w-full bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs py-2 px-3 rounded-xl">
-                                        ✓ Collect ₹${due} Balance Due
-                                    </button>
-                                ` : ''}
                             `}
                         </div>
                     </div>
@@ -1901,15 +1867,15 @@
                         <p class="text-xs text-slate-500">${l.phone} • Goal: <strong>${l.goal}</strong></p>
                     </div>
                     <div class="flex gap-2 pt-2 border-t border-slate-100">
-                        <button onclick="sendWhatsAppLead('${l.name}', '${l.phone}')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1">
-                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+                        <button onclick="sendWhatsAppLead('${l.name}', '${l.phone}')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Follow Up
                         </button>
-                        <button onclick="convertLeadToMember('${l.id}')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1">
+                        <button onclick="convertLeadToMember('${l.id}')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
                             <i data-lucide="user-check" class="w-3.5 h-3.5"></i> Convert
                         </button>
                     </div>
                 </div>
-            `).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">No open walk-in leads right now.</div>`;
+            `).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs text-slate-400">No open trials or leads right now.</div>`;
         }
 
         function renderStaff() {
@@ -1925,8 +1891,8 @@
                             <p class="text-xs text-slate-600">${l.reason} • <strong>${l.day}</strong></p>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="handleLeaveDecision('${l.id}', 'Approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold">✓ Approve</button>
-                            <button onclick="handleLeaveDecision('${l.id}', 'Rejected')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-bold">✕</button>
+                            <button onclick="handleLeaveDecision('${l.id}', 'Approved')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✓ Approve</button>
+                            <button onclick="handleLeaveDecision('${l.id}', 'Rejected')" class="bg-rose-100 hover:bg-rose-200 text-rose-800 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">✕</button>
                         </div>
                     </div>
                 `).join('');
@@ -1934,10 +1900,7 @@
                 approvalBox.classList.add('hidden');
             }
 
-            const filteredStaff = state.staff.filter(s => {
-                if (statusFilter === 'ALL') return true;
-                return s.employmentStatus === statusFilter;
-            });
+            const filteredStaff = state.staff.filter(s => statusFilter === 'ALL' ? true : s.employmentStatus === statusFilter);
 
             document.getElementById('staff-list').innerHTML = filteredStaff.map(s => {
                 const isTrainer = s.category === 'Trainer';
@@ -1966,14 +1929,14 @@
                         </div>
 
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="openAttendanceCalendar('${s.id}')" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                            <button onclick="openAttendanceCalendar('${s.id}')" class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Monthly Calendar
                             </button>
-                            <button onclick="openSalarySlip('${s.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1">
+                            <button onclick="openSalarySlip('${s.id}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-1 cursor-pointer">
                                 <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Pay Slip
                             </button>
                             ${!isResigned ? `
-                                <button onclick="markStaffResigned('${s.id}')" title="Mark Staff as Resigned" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2.5 rounded-xl">
+                                <button onclick="markStaffResigned('${s.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs py-2 px-2.5 rounded-xl cursor-pointer">
                                     Resign
                                 </button>
                             ` : ''}
@@ -1983,10 +1946,10 @@
                             <div class="bg-slate-50 p-2 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
                                 <span class="text-xs font-bold text-slate-600 pl-2">Today: <span class="${s.todayStatus === 'Present' ? 'text-emerald-700' : (s.todayStatus === 'Absent' ? 'text-rose-700' : 'text-amber-700')}">${s.todayStatus}</span></span>
                                 <div class="flex gap-1.5">
-                                    <button onclick="toggleStaffAttendance('${s.id}', 'Present')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${s.todayStatus === 'Present' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
+                                    <button onclick="toggleStaffAttendance('${s.id}', 'Present')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${s.todayStatus === 'Present' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
                                         ✓ Present
                                     </button>
-                                    <button onclick="toggleStaffAttendance('${s.id}', 'Absent')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${s.todayStatus === 'Absent' ? 'bg-rose-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
+                                    <button onclick="toggleStaffAttendance('${s.id}', 'Absent')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${s.todayStatus === 'Absent' ? 'bg-rose-600 text-white shadow-xs' : 'bg-white text-slate-600 border border-slate-200'}">
                                         ✕ Absent
                                     </button>
                                 </div>
@@ -2033,9 +1996,8 @@
                                 <div class="flex items-center gap-2">
                                     <h3 class="font-extrabold text-base text-slate-900">${s.name}</h3>
                                     <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${s.category === 'Trainer' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-900'}">${s.category}</span>
-                                    ${isResigned ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">Final Settlement</span>` : ''}
                                 </div>
-                                <p class="text-xs text-slate-500 mt-0.5">Joined: ${s.joiningDate} • Base: ₹${s.baseSalary.toLocaleString('en-IN')}/mo (₹${pay.perDayRate}/day)</p>
+                                <p class="text-xs text-slate-500 mt-0.5">Base: ₹${s.baseSalary.toLocaleString('en-IN')}/mo (₹${pay.perDayRate}/day)</p>
                             </div>
                             <div class="text-right">
                                 <span class="text-[11px] text-slate-400 block">Net Payable</span>
@@ -2059,10 +2021,10 @@
                         </div>
 
                         <div class="flex gap-2 pt-1">
-                            <button onclick="openEditSalaryModal('${s.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5">
+                            <button onclick="openEditSalaryModal('${s.id}')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
                                 <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Edit Salary / Bonus
                             </button>
-                            <button onclick="openSalarySlip('${s.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs">
+                            <button onclick="openSalarySlip('${s.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
                                 <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Salary Slip (PDF)
                             </button>
                         </div>
@@ -2090,23 +2052,23 @@
                         <div class="flex items-center gap-3">
                             <span class="text-2xl">⏰</span>
                             <div>
-                                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Action Required: Today's Attendance Not Marked</p>
-                                <p class="text-sm font-bold text-slate-900">Please mark whether you are Present or Absent for today (${getOffsetDate(0)}).</p>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">1-Tap Check-In</p>
+                                <p class="text-sm font-bold text-slate-900">Mark your attendance for today (${getOffsetDate(0)}).</p>
                             </div>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="kioskMarkStatus('${trainer.id}', 'Present')" class="tap-card bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow">✓ Mark Present</button>
-                            <button onclick="kioskMarkStatus('${trainer.id}', 'Absent')" class="tap-card bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow">✕ Mark Absent</button>
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Present')" class="tap-card bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow cursor-pointer">✓ Present</button>
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Absent')" class="tap-card bg-rose-600 hover:bg-rose-700 text-white font-extrabold py-2.5 px-4 rounded-xl text-xs shadow cursor-pointer">✕ Absent</button>
                         </div>
                    </div>`
                 : `<div class="${isPresent ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-rose-50 border-rose-200 text-rose-950'} border rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Today's Attendance Status</span>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">Today's Attendance</span>
                             <p class="text-base font-extrabold">${isPresent ? '✓ Marked Present Today' : '✕ Marked Absent Today'}</p>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="kioskMarkStatus('${trainer.id}', 'Present')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${isPresent ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Present</button>
-                            <button onclick="kioskMarkStatus('${trainer.id}', 'Absent')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${isAbsent ? 'bg-rose-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Absent</button>
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Present')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${isPresent ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Present</button>
+                            <button onclick="kioskMarkStatus('${trainer.id}', 'Absent')" class="px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${isAbsent ? 'bg-rose-600 text-white' : 'bg-white border border-slate-200 text-slate-700'}">Absent</button>
                         </div>
                    </div>`;
 
@@ -2115,39 +2077,34 @@
                     <div>
                         <span class="bg-white/15 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full">${trainer.roleTitle}</span>
                         <h2 class="text-2xl font-extrabold mt-2">Welcome, ${trainer.name}</h2>
-                        <p class="text-indigo-200 text-xs mt-1">Joined: ${trainer.joiningDate} • Total Present Since Joining: <strong>${stats.totalPresent} Days</strong></p>
+                        <p class="text-indigo-200 text-xs mt-1">Joined: ${trainer.joiningDate} • Present: <strong>${stats.totalPresent} Days</strong></p>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="openKioskLeaveModal('${trainer.id}')" class="tap-card bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 px-4 rounded-2xl text-xs flex items-center gap-1.5 shadow">
-                            <i data-lucide="calendar-off" class="w-4 h-4"></i> Request Leave
-                        </button>
-                    </div>
+                    <button onclick="openKioskLeaveModal('${trainer.id}')" class="tap-card bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold py-3 px-4 rounded-2xl text-xs flex items-center gap-1.5 shadow cursor-pointer">
+                        <i data-lucide="calendar-off" class="w-4 h-4"></i> Picture Leave
+                    </button>
                 </div>
 
                 ${statusBannerHtml}
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button onclick="openAttendanceCalendar('${trainer.id}')" class="tap-card bg-white hover:bg-indigo-50 border border-slate-200 p-4 rounded-2xl shadow-sm flex items-center justify-between text-left">
+                    <button onclick="openAttendanceCalendar('${trainer.id}')" class="tap-card bg-white hover:bg-indigo-50 border border-slate-200 p-4 rounded-2xl shadow-sm flex items-center justify-between text-left cursor-pointer">
                         <div>
-                            <span class="text-xs font-extrabold text-indigo-700 block">Monthly Attendance Calendar</span>
-                            <span class="text-[11px] text-slate-500">Filter by month or date range from ${trainer.joiningDate}</span>
+                            <span class="text-xs font-extrabold text-indigo-700 block">Monthly Attendance Grid</span>
+                            <span class="text-[11px] text-slate-500">View days since ${trainer.joiningDate}</span>
                         </div>
                         <i data-lucide="calendar-days" class="w-6 h-6 text-indigo-600"></i>
                     </button>
-                    <button onclick="openSalarySlip('${trainer.id}')" class="tap-card bg-white hover:bg-emerald-50 border border-slate-200 p-4 rounded-2xl shadow-sm flex items-center justify-between text-left">
+                    <button onclick="openSalarySlip('${trainer.id}')" class="tap-card bg-white hover:bg-emerald-50 border border-slate-200 p-4 rounded-2xl shadow-sm flex items-center justify-between text-left cursor-pointer">
                         <div>
-                            <span class="text-xs font-extrabold text-emerald-700 block">My Salary Slip (₹${pay.netPayable.toLocaleString('en-IN')})</span>
-                            <span class="text-[11px] text-slate-500">Download official PDF pay slip</span>
+                            <span class="text-xs font-extrabold text-emerald-700 block">Salary Slip (₹${pay.netPayable.toLocaleString('en-IN')})</span>
+                            <span class="text-[11px] text-slate-500">Download PDF pay slip</span>
                         </div>
                         <i data-lucide="file-down" class="w-6 h-6 text-emerald-600"></i>
                     </button>
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-                    <div>
-                        <h3 class="font-extrabold text-base text-slate-900">Your Assigned Floor Members (${assignedMembers.length})</h3>
-                        <p class="text-xs text-slate-500">Track active workout clients and plan statuses (Financial billing hidden for trainer privacy).</p>
-                    </div>
+                    <h3 class="font-extrabold text-base text-slate-900">Assigned Floor Members (${assignedMembers.length})</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         ${assignedMembers.map(m => `
                             <div class="p-4 rounded-2xl border ${m.status === 'Frozen' ? 'border-sky-200 bg-sky-50/40' : 'border-slate-200 bg-slate-50/50'} flex items-center justify-between">
@@ -2167,9 +2124,7 @@
                     <h3 class="font-extrabold text-sm text-slate-900">Your Leave Requests</h3>
                     ${myLeaves.length ? myLeaves.map(l => `
                         <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
-                            <div>
-                                <p class="text-xs font-bold text-slate-900">${l.reason} — <span class="text-indigo-600">${l.day}</span></p>
-                            </div>
+                            <span class="text-xs font-bold text-slate-900">${l.reason} — <span class="text-indigo-600">${l.day}</span></span>
                             <span class="text-xs font-bold px-2.5 py-1 rounded-full ${l.status === 'Approved' ? 'bg-emerald-100 text-emerald-800' : (l.status === 'Rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800')}">
                                 ${l.status}
                             </span>
@@ -2195,7 +2150,7 @@
 
             const bannerLabel = isPresent
                 ? '✓ Marked Present Today'
-                : (isAbsent ? '✕ Marked Absent Today' : '⏰ Not Marked Yet — Tap Below to Mark');
+                : (isAbsent ? '✕ Marked Absent Today' : '⏰ Tap Present or Absent Below');
 
             document.getElementById('worker-view').innerHTML = `
                 <div class="bg-white rounded-3xl border-2 ${isPresent ? 'border-emerald-500' : (isAbsent ? 'border-rose-400' : 'border-amber-400')} p-6 shadow-lg space-y-5">
@@ -2212,39 +2167,39 @@
 
                     <div class="p-4 rounded-2xl border ${bannerColors} flex items-center justify-between">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-wider opacity-75">Today's Attendance (${getOffsetDate(0)})</p>
+                            <p class="text-xs font-semibold uppercase tracking-wider opacity-75">Today (${getOffsetDate(0)})</p>
                             <p class="text-base sm:text-lg font-extrabold mt-0.5">${bannerLabel}</p>
                         </div>
                         <div class="text-right">
-                            <p class="text-xs opacity-75">Since Joining</p>
-                            <p class="text-lg font-extrabold">${stats.totalPresent} Days</p>
+                            <p class="text-xs opacity-75">Present Days</p>
+                            <p class="text-lg font-extrabold">${stats.totalPresent}d</p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2.5">
-                        <button onclick="kioskMarkStatus('${worker.id}', 'Present')" class="tap-card ${isPresent ? 'bg-emerald-600 text-white border-2 border-emerald-700' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-2 border-emerald-500'} font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm">
+                        <button onclick="kioskMarkStatus('${worker.id}', 'Present')" class="tap-card ${isPresent ? 'bg-emerald-600 text-white border-2 border-emerald-700' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border-2 border-emerald-500'} font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer">
                             <span class="text-2xl">👍</span>
                             <span>Present</span>
                             <span class="text-[10px] font-normal opacity-80">On Duty</span>
                         </button>
-                        <button onclick="kioskMarkStatus('${worker.id}', 'Absent')" class="tap-card ${isAbsent ? 'bg-rose-600 text-white border-2 border-rose-700' : 'bg-rose-50 hover:bg-rose-100 text-rose-950 border-2 border-rose-400'} font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm">
+                        <button onclick="kioskMarkStatus('${worker.id}', 'Absent')" class="tap-card ${isAbsent ? 'bg-rose-600 text-white border-2 border-rose-700' : 'bg-rose-50 hover:bg-rose-100 text-rose-950 border-2 border-rose-400'} font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer">
                             <span class="text-2xl">✋</span>
                             <span>Absent</span>
                             <span class="text-[10px] font-normal opacity-80">Off Today</span>
                         </button>
-                        <button onclick="openKioskLeaveModal('${worker.id}')" class="tap-card bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm">
+                        <button onclick="openKioskLeaveModal('${worker.id}')" class="tap-card bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold py-4 px-2 rounded-2xl text-sm flex flex-col items-center justify-center gap-1 shadow-sm cursor-pointer">
                             <span class="text-2xl">🗓️</span>
                             <span>Leave</span>
-                            <span class="text-[10px] font-normal opacity-80">Request</span>
+                            <span class="text-[10px] font-normal opacity-80">Picture Icon</span>
                         </button>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
-                        <button onclick="openAttendanceCalendar('${worker.id}')" class="tap-card bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold py-3.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 border border-indigo-200">
-                            <i data-lucide="calendar-days" class="w-4 h-4"></i> Monthly Calendar
+                        <button onclick="openAttendanceCalendar('${worker.id}')" class="tap-card bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-bold py-3.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 border border-indigo-200 cursor-pointer">
+                            <i data-lucide="calendar-days" class="w-4 h-4"></i> My Calendar
                         </button>
-                        <button onclick="openSalarySlip('${worker.id}')" class="tap-card bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
-                            <i data-lucide="file-down" class="w-4 h-4"></i> Salary Slip (₹${pay.netPayable.toLocaleString('en-IN')})
+                        <button onclick="openSalarySlip('${worker.id}')" class="tap-card bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-3 rounded-2xl text-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i data-lucide="file-down" class="w-4 h-4"></i> Pay Slip (₹${pay.netPayable.toLocaleString('en-IN')})
                         </button>
                     </div>
 
@@ -2263,7 +2218,6 @@
             `;
         }
 
-        // Modal & CRUD Helpers
         function openModal(modalId) {
             document.getElementById('modal-backdrop').classList.remove('hidden');
             document.querySelectorAll('.modal-box').forEach(box => box.classList.add('hidden'));
@@ -2314,11 +2268,11 @@
                     memberData.frozenDate = state.members[idx].frozenDate;
                     memberData.freezeReason = state.members[idx].freezeReason;
                     state.members[idx] = memberData;
-                    showToast(`Updated ${memberData.name}'s profile!`);
+                    showToast(`Updated ${memberData.name}!`);
                 }
             } else {
                 state.members.unshift(memberData);
-                showToast(`Welcome ${memberData.name}! Membership activated.`);
+                showToast(`Added ${memberData.name}!`);
             }
             closeAllModals();
             renderAll();
@@ -2344,7 +2298,7 @@
             if (!m) return;
             const due = m.totalFee - m.paidFee;
             m.paidFee = m.totalFee;
-            showToast(`Collected ₹${due} balance from ${m.name}!`);
+            showToast(`Collected ₹${due} from ${m.name}!`);
             renderAll();
         }
 
@@ -2387,7 +2341,7 @@
             m.status = 'Active';
             m.frozenDate = null;
             m.freezeReason = '';
-            showToast(`▶️ Unfrozen! Extended ${m.name}'s expiry by +${pausedDays} days.`);
+            showToast(`▶️ Extended ${m.name}'s expiry by +${pausedDays} days.`);
             renderAll();
         }
 
@@ -2396,7 +2350,7 @@
             if (!m) return;
             m.status = 'Archived';
             m.freezeReason = 'Archived by Admin on ' + getOffsetDate(0);
-            showToast(`📦 ${m.name} moved to Old / Archived Customers.`);
+            showToast(`📦 ${m.name} moved to Archive.`);
             renderAll();
         }
 
@@ -2406,7 +2360,7 @@
             m.status = 'Active';
             m.expiry = getOffsetDate(30);
             m.freezeReason = '';
-            showToast(`✓ ${m.name} re-activated with a fresh 30-day cycle!`);
+            showToast(`✓ ${m.name} re-activated for 30 days.`);
             renderAll();
         }
 
@@ -2423,7 +2377,7 @@
             state.leads.unshift(newLead);
             e.target.reset();
             closeAllModals();
-            showToast(`Walk-in lead ${newLead.name} saved!`);
+            showToast(`Saved ${newLead.name}!`);
             renderAll();
         }
 
@@ -2437,7 +2391,7 @@
             openModal('modal-add-member');
             document.getElementById('mem-name').value = lead.name;
             document.getElementById('mem-phone').value = lead.phone;
-            showToast(`Converting ${lead.name} — confirm plan & fee!`);
+            showToast(`Converting ${lead.name} — confirm plan & fee.`);
         }
 
         function saveStaff(e) {
@@ -2475,7 +2429,7 @@
             seedAttendanceHistories();
             e.target.reset();
             closeAllModals();
-            showToast(`${name} added! Login: ${username} / PIN: ${password}`);
+            showToast(`${name} added!`);
             renderAll();
         }
 
@@ -2484,8 +2438,8 @@
             if (!s) return;
             s.employmentStatus = 'Resigned';
             s.resignedDate = getOffsetDate(0);
-            s.resignReason = 'Offboarded by Admin (Login revoked, records preserved)';
-            showToast(`${s.name} marked as Resigned. Login disabled & final settlement preserved.`);
+            s.resignReason = 'Offboarded by Admin';
+            showToast(`${s.name} marked as Resigned.`);
             renderAll();
         }
 
@@ -2511,7 +2465,7 @@
             s.attendanceLog[today] = status;
             if (status === 'Present' && prevStatus !== 'Present') s.daysPresentThisMonth += 1;
             else if (status !== 'Present' && prevStatus === 'Present') s.daysPresentThisMonth = Math.max(0, s.daysPresentThisMonth - 1);
-            showToast(`✓ ${s.name} marked ${status} for today (${today}).`);
+            showToast(`✓ ${s.name} marked ${status} for today.`);
             renderAll();
         }
 
@@ -2554,7 +2508,7 @@
             });
 
             closeAllModals();
-            showToast(`✓ Leave request sent to Admin for approval!`);
+            showToast(`✓ Leave request sent to Admin!`);
             renderAll();
         }
 
@@ -2571,11 +2525,10 @@
                     s.attendanceLog[today] = 'Leave';
                 }
             }
-            showToast(`Leave request ${decision} for ${req.staffName}`);
+            showToast(`Leave ${decision} for ${req.staffName}`);
             renderAll();
         }
 
-        // Monthly Base Grid Calendar + Range Switcher
         function getStaffAttendanceStats(s) {
             const entries = Object.entries(s.attendanceLog);
             let totalPresent = 0, totalAbsent = 0, totalLeave = 0;
@@ -2605,20 +2558,17 @@
             const currentMonthKey = today.slice(0, 7);
 
             document.getElementById('cal-modal-title').innerText = `${s.name} — Attendance Calendar`;
-            document.getElementById('cal-modal-subtitle').innerText = `Joined on ${s.joiningDate} ${s.employmentStatus === 'Resigned' ? `• Resigned on ${s.resignedDate}` : '• Active Roster'}`;
+            document.getElementById('cal-modal-subtitle').innerText = `Joined on ${s.joiningDate}`;
 
             document.getElementById('cal-modal-body').innerHTML = `
                 <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="applyCalendarPreset('this_month')" id="cal-btn-this_month" class="cal-preset-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">This Month</button>
-                            <button type="button" onclick="applyCalendarPreset('last_month')" id="cal-btn-last_month" class="cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">Last Month</button>
-                            <button type="button" onclick="applyCalendarPreset('total')" id="cal-btn-total" class="cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">Total (Since Joining)</button>
+                            <button type="button" onclick="applyCalendarPreset('this_month')" id="cal-btn-this_month" class="cal-preset-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">This Month</button>
+                            <button type="button" onclick="applyCalendarPreset('last_month')" id="cal-btn-last_month" class="cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Last Month</button>
+                            <button type="button" onclick="applyCalendarPreset('total')" id="cal-btn-total" class="cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Total</button>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <label class="text-[11px] font-bold text-slate-500">Jump Month:</label>
-                            <input type="month" id="cal-month-picker" value="${currentMonthKey}" min="${s.joiningDate.slice(0, 7)}" max="${today.slice(0, 7)}" onchange="applyCalendarMonthPicker()" class="px-2.5 py-1 border border-slate-300 rounded-xl text-xs bg-white font-semibold">
-                        </div>
+                        <input type="month" id="cal-month-picker" value="${currentMonthKey}" min="${s.joiningDate.slice(0, 7)}" max="${today.slice(0, 7)}" onchange="applyCalendarMonthPicker()" class="px-2.5 py-1 border border-slate-300 rounded-xl text-xs bg-white font-semibold">
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end pt-1 border-t border-slate-200/80">
@@ -2630,24 +2580,21 @@
                             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-0.5">To Date</label>
                             <input type="date" id="cal-to-date" min="${s.joiningDate}" max="${today}" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-xl text-xs bg-white">
                         </div>
-                        <button type="button" onclick="renderCalendarFilteredView()" class="col-span-2 sm:col-span-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded-xl">
+                        <button type="button" onclick="renderCalendarFilteredView()" class="col-span-2 sm:col-span-1 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2 px-3 rounded-xl cursor-pointer">
                             Apply Range
                         </button>
                     </div>
                 </div>
 
                 <div id="cal-range-stats" class="grid grid-cols-3 gap-2.5 text-center"></div>
-
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                     <div class="flex items-center gap-3">
                         <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Present</span>
                         <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Absent</span>
                         <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Leave</span>
-                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Unmarked</span>
                     </div>
                     <span id="cal-range-label" class="text-[11px] font-bold text-indigo-700"></span>
                 </div>
-
                 <div id="cal-monthly-grids" class="space-y-5 max-h-80 overflow-y-auto pr-1"></div>
             `;
 
@@ -2657,11 +2604,11 @@
 
         function setCalendarPresetButtonStyle(activeKey) {
             document.querySelectorAll('.cal-preset-btn').forEach(btn => {
-                btn.className = 'cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold';
+                btn.className = 'cal-preset-btn bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer';
             });
             const activeBtn = document.getElementById(`cal-btn-${activeKey}`);
             if (activeBtn) {
-                activeBtn.className = 'cal-preset-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs';
+                activeBtn.className = 'cal-preset-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-xs cursor-pointer';
             }
         }
 
@@ -2848,7 +2795,7 @@
             s.bonus = Number(document.getElementById('sal-bonus').value);
             s.deduction = Number(document.getElementById('sal-deduction').value);
             closeAllModals();
-            showToast(`Updated salary structure for ${s.name}!`);
+            showToast(`Updated salary for ${s.name}!`);
             renderAll();
         }
 
@@ -2861,8 +2808,8 @@
             document.getElementById('salary-slip-printable').innerHTML = `
                 <div class="flex items-center justify-between border-b border-slate-200 pb-3">
                     <div>
-                        <h4 class="font-extrabold text-lg text-slate-900">GymPulse Fitness Studio</h4>
-                        <p class="text-[11px] text-slate-500">Official Monthly Salary & Attendance Slip</p>
+                        <h4 class="font-extrabold text-lg text-slate-900">GymPulse</h4>
+                        <p class="text-[11px] text-slate-500">Monthly Salary & Attendance Slip</p>
                     </div>
                     <div class="text-right text-[11px] text-slate-500">
                         <p>Generated: <strong>${today}</strong></p>
@@ -2871,49 +2818,40 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3 rounded-xl">
-                    <div><span class="text-slate-400">Employee Name:</span> <strong>${s.name}</strong></div>
-                    <div><span class="text-slate-400">Role / Category:</span> <strong>${s.roleTitle}</strong></div>
-                    <div><span class="text-slate-400">Date of Joining:</span> <strong>${s.joiningDate}</strong></div>
-                    <div><span class="text-slate-400">Payable Days:</span> <strong>${pay.payableDays} / 30 Days</strong></div>
+                    <div><span class="text-slate-400">Employee:</span> <strong>${s.name}</strong></div>
+                    <div><span class="text-slate-400">Role:</span> <strong>${s.roleTitle}</strong></div>
+                    <div><span class="text-slate-400">Joined:</span> <strong>${s.joiningDate}</strong></div>
+                    <div><span class="text-slate-400">Payable Days:</span> <strong>${pay.payableDays} / 30</strong></div>
                 </div>
 
                 <table class="w-full text-xs border-collapse">
                     <thead>
                         <tr class="border-b border-slate-200 text-left text-slate-500">
-                            <th class="py-2">Earnings / Deductions</th>
+                            <th class="py-2">Component</th>
                             <th class="py-2 text-right">Amount (₹)</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         <tr>
-                            <td class="py-2">Monthly Base Salary</td>
-                            <td class="py-2 text-right font-semibold">₹${s.baseSalary.toLocaleString('en-IN')}</td>
-                        </tr>
-                        <tr>
-                            <td class="py-2">Attendance Adjusted Base (${pay.payableDays} payable days)</td>
+                            <td class="py-2">Attendance Adjusted Base (${pay.payableDays} days)</td>
                             <td class="py-2 text-right font-semibold">₹${pay.earnedBase.toLocaleString('en-IN')}</td>
                         </tr>
                         <tr>
-                            <td class="py-2 text-emerald-700">Performance Bonus / Incentive</td>
+                            <td class="py-2 text-emerald-700">Incentive / Bonus</td>
                             <td class="py-2 text-right font-semibold text-emerald-700">+ ₹${pay.bonus.toLocaleString('en-IN')}</td>
                         </tr>
                         <tr>
-                            <td class="py-2 text-rose-700">Advance / Unpaid Absence Deduction</td>
+                            <td class="py-2 text-rose-700">Advance / Deduction</td>
                             <td class="py-2 text-right font-semibold text-rose-700">- ₹${pay.deduction.toLocaleString('en-IN')}</td>
                         </tr>
                     </tbody>
                     <tfoot>
                         <tr class="border-t-2 border-slate-300 font-extrabold text-sm">
-                            <td class="pt-3">Net Payable Salary</td>
+                            <td class="pt-3">Net Payable</td>
                             <td class="pt-3 text-right text-emerald-700">₹${pay.netPayable.toLocaleString('en-IN')}</td>
                         </tr>
                     </tfoot>
                 </table>
-
-                <div class="pt-4 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-100">
-                    <span>Present: ${pay.monthPresent}d | Absent: ${pay.monthAbsent}d | Leave: ${pay.monthLeave}d</span>
-                    <span>Authorized Gym Admin Signature</span>
-                </div>
             `;
 
             openModal('modal-salary-slip');
@@ -2923,7 +2861,7 @@
             const slipContent = document.getElementById('salary-slip-printable').innerHTML;
             const printWin = window.open('', '_blank', 'width=800,height=650');
             if (!printWin) {
-                showToast('Please allow pop-ups to export the PDF Salary Slip.', 'warning');
+                showToast('Please allow pop-ups to export PDF.', 'warning');
                 return;
             }
             printWin.document.write(`
@@ -2937,25 +2875,22 @@
                     <div class="max-w-xl mx-auto border border-slate-300 rounded-2xl p-6 space-y-4">
                         ${slipContent}
                     </div>
-                    <script>
-                        setTimeout(() => { window.print(); }, 400);
-                    <\/script>
+                    <script>setTimeout(() => { window.print(); }, 400);<\/script>
                 </body>
                 </html>
             `);
             printWin.document.close();
-            showToast('Opening print-to-PDF dialog for Salary Slip!');
         }
 
         function sendWhatsAppReminder(name, phone, due, expiry) {
             const msg = due > 0
-                ? `Hi ${name}, friendly reminder from GymPulse: Balance fee of ₹${due} is pending & plan expires on ${expiry}.`
-                : `Hi ${name}, your gym membership expires on ${expiry}. Renew today to keep your streak going!`;
-            showToast(`📲 WhatsApp ready for ${name}: "${msg}"`);
+                ? `Hi ${name}, pending gym fee of ₹${due} is due (plan till ${expiry}). Pay via UPI link or at desk.`
+                : `Hi ${name}, your gym plan expires on ${expiry}. Renew early to keep your streak active.`;
+            showToast(`📲 WhatsApp UPI reminder prepared for ${name} (${phone}): "${msg}"`);
         }
 
         function sendWhatsAppLead(name, phone) {
-            showToast(`📲 WhatsApp sent to ${name} (${phone}): "Hi ${name}, thanks for visiting our gym! Come in for your free trial session."`);
+            showToast(`📲 WhatsApp follow-up sent to ${name} (${phone}) so they don't ghost their trial.`);
         }
     </script>
 </body>
